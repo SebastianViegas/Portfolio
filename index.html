@@ -319,6 +319,7 @@
   .spec-table th { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
   .spec-table td { color: #cccccc; }
   @media (max-width: 600px) { .tab-content { padding: 1.25rem; } .nz-grid { grid-template-columns: 1fr; } .spec-table { font-size: 0.78rem; } }
+  @media (max-width: 600px) { #ucah-2026 .spec-table th, #ucah-2026 .spec-table td { padding: 0.45rem 0.4rem; overflow-wrap: anywhere; } }
   /* Shock tunnel sub-sections */
   .st-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1.5rem 0 0.5rem; }
   .st-summary div { background: #1a1a1a; border: 1px solid var(--border-color); border-radius: 4px; padding: 0.75rem 1rem; }
@@ -395,7 +396,7 @@
         <p class="hero-role" style="font-size: 1.5rem; color: var(--text-secondary);">Aerospace Engineering — CubeSats, Hypersonics &amp; Propulsion</p>
         <p class="hero-desc" style="max-width: 600px; margin-top: 1.5rem;">
           Undergraduate at the University of Notre Dame designing, simulating, and fabricating
-          flight hardware — from modular satellite mechanisms to Mach 6+ waverider projectiles
+          flight hardware — from modular satellite mechanisms to Mach 6–8 hypersonic projectiles
           and liquid rocket engine components.
         </p>
         <div class="hero-actions">
@@ -521,60 +522,250 @@
 
       <!-- Tab Content: UCAH -->
       <div id="ucah" class="tab-content" role="tabpanel">
-        <h3>Project Team Lead</h3>
-        <p class="sheet-meta">September 2025 - Present | Corke Lab, Notre Dame, IN</p>
-        <ul>
-          <li>Appointed Team Lead for an upcoming hypersonic flight competition after co-authoring a design report on a high L/D (3+), low-altitude waverider projectile design.</li>
-          <li>Developed MATLAB scripts to parametrically iterate projectile geometries and analyzed CFD performance in ANSYS Fluent.</li>
-          <li>Fabricated 3D-printed models to experimentally validate shock angles and surface thermal loads in a Mach 6 Ludwieg wind tunnel.</li>
-        </ul>
-        <!-- Side-by-Side Image Gallery -->
-        <div class="model-wrapper">
-          <h4 style="margin-top: 0;">Schlieren Wind Tunnel Validation</h4>
-          
-          <div class="image-grid-two">
-            <img src="LogStreamwiseSchlieren.png" alt="ANSYS Fluent Results">
-            <img src="SchlierenMarked.png" alt="Wind Tunnel Results">
+        <p class="subtab-label">Competition year</p>
+        <div class="subtab-buttons" role="tablist" aria-label="UCAH competition years">
+          <button class="subtab-btn active" onclick="openSubTab(event, 'ucah-2026')" role="tab">2026 &middot; Project Lead</button>
+          <button class="subtab-btn" onclick="openSubTab(event, 'ucah-2025')" role="tab">2025 &middot; Team Member</button>
+        </div>
+
+        <div id="ucah-2026" class="subtab-panel active" role="tabpanel">
+          <p class="subtab-intro">2026 brief: a 2 m, 120 kg unpowered glide projectile launched at Mach 8 from 29 km, staying at or below 30 km and impacting sea level at Mach 3 or faster, with range maximized. A much larger and faster vehicle than the 2025 ground-launched brief.</p>
+          <h3>Project Team Lead</h3>
+          <p class="sheet-meta">September 2026 - December 2026 | Corke Lab, Notre Dame, IN</p>
+          <ul>
+            <li>Led a five-person team through the 2026 UCAH design competition: an unpowered hypersonic glide projectile launched at Mach 8 and 29 km that met every quantitative requirement, with a 329 km trimmed range and a Mach 3.05 sea-level impact.</li>
+            <li>Drove the aerodynamic design with ANSYS Fluent half-body CFD (k&#8211;&#969; SST, adaptive polyhedral meshes from 4 to 13 million cells) at Mach 8, 5 and 3, iterating the control fin through three concepts to trim at Mach 8 with only 4&deg; of deflection.</li>
+            <li>Integrated aerodynamics, thermal and internal layout into one SolidWorks vehicle, using a tungsten nose and bulkhead rack as structural ballast to place the center of mass within 0.6 mm of its 1.08 m target at 118 kg.</li>
+          </ul>
+          <div class="st-summary">
+            <div><strong>329 km</strong><span>Trimmed range, &le; 30 km altitude</span></div>
+            <div><strong>Mach 3.05</strong><span>Sea-level impact (&ge; 3 required)</span></div>
+            <div><strong>337&ndash;339 K</strong><span>Internal temp at impact (&lt; 350 K)</span></div>
+            <div><strong>0.32</strong><span>Volume efficiency (&ge; 0.12)</span></div>
+            <div><strong>$31.3k</strong><span>Unit hardware cost</span></div>
           </div>
 
-          <div class="description">
-            <h2>About These Images</h2>
-            <p>The image on the left is the calculated logarithmic streamwise Schlieren off the bow of the projectile at the same Mach 5.83 as the wind tunnel in ANSYS Fluent. On the right is our experimental results taken with self-aligned focusing imagery with red arrows to highlight the schlieren lines as they are difficult to see. The results show that the CFD results were correct. [The right image may be cropped improperly, if so click and drag the image slightly to see the shock gradients.]</p>
-          </div>
-        </div>
-        <!-- Side-by-Side Image Gallery -->
-        <div class="model-wrapper">
-          <h4 style="margin-top: 0;">FLIR Wind Tunnel Validation</h4>
-          
-          <div class="image-grid-two">
-            <img src="wallTemperature.png" alt="ANSYS Fluent Wall Temperature Results">
-            <img src="Run1.jpg" alt="Wind Tunnel FLIR Results">
+          <div class="model-wrapper">
+            <h4 style="margin-top: 0;">2026 Projectile Final Design</h4>
+            <model-viewer src="UCAH2026Full.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+            <div class="description">
+              <h2>About This Hardware</h2>
+              <p>The final 2.0 m vehicle: a monolithic tungsten blunted Haack nose, an RCC-skinned ogive-cylinder body, and three angled split fins whose swept aft panels move for control while the forward strakes stay fixed. Drag to rotate.</p>
+            </div>
           </div>
 
-          <div class="description">
-            <h2>About These Images</h2>
-            <p>The image on the left is the wall temperature on the surface of the projectile at Mach 5.83 in ANSYS Fluent. On the right is one image captured by a FLIR X8581 high speed camera and then processed using a MATLAB script I developed to show temperature gradients in color. The results generally showed that the CFD was validated, although there were many discrepancies, as shown in the above images in particular. We could not determine the exact reason for these discrepancies on the upper surface of the model. </p>
+          <div class="model-wrapper nz-case">
+            <p class="section-label" style="margin-bottom: 0.25rem;">MISSION</p>
+            <h4 style="margin-top: 0;">Requirements and Compliance</h4>
+            <div class="nz-grid">
+              <table class="spec-table">
+                <thead><tr><th>Requirement</th><th>Required</th><th>Design</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Length / diameter</td><td>&le; 2.0 m / &le; 0.4 m</td><td>2.0 m / 0.39 m</td><td>Met</td></tr>
+                  <tr><td>Total mass</td><td>&le; 120 kg</td><td>118.0 kg + 2.0 kg margin</td><td>Met</td></tr>
+                  <tr><td>Volume efficiency V<sup>2/3</sup>/S<sub>plan</sub></td><td>&ge; 0.12</td><td>0.32</td><td>Met</td></tr>
+                  <tr><td>Payload (10 kg, 0.3 &times; 0.126 m)</td><td>Housed</td><td>On centerline</td><td>Met</td></tr>
+                  <tr><td>Max altitude / impact Mach</td><td>&le; 30 km / &ge; 3.0</td><td>30 km / 3.05</td><td>Met</td></tr>
+                  <tr><td>15 g maneuver (17,660 N)</td><td>Demonstrate</td><td>Available below 9 km</td><td>Met</td></tr>
+                  <tr><td>Internal temperature at impact</td><td>&lt; 350 K</td><td>337&ndash;339 K</td><td>Met</td></tr>
+                  <tr><td>Static stability / trim</td><td>3 axes / trimmed</td><td>Pitch verified, trimmed</td><td>Partially met</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="description">
+              <h2>About This Work</h2>
+              <p>The mission was to launch an unpowered projectile at Mach 8 from 29 km, stay at or below 30 km, show it could pull a 15 g turn, fly as far as possible, and still hit sea level faster than Mach 3, all inside a 2 m, 120 kg envelope with a 10 kg payload kept below 350 K. The outer mold line adapts the Army's HARV reference vehicle with a blunted Haack nose and a three-fin tail, chosen over four fins to cut wave drag for range. Yaw stability is the one item left partially met: the CFD was half-body pitch sweeps, so yaw relies on slender-body theory for the symmetric three-fin layout until full-body sideslip runs are done.</p>
+            </div>
+          </div>
+
+          <div class="model-wrapper nz-case">
+            <p class="section-label" style="margin-bottom: 0.25rem;">AERODYNAMICS</p>
+            <h4 style="margin-top: 0;">Three Fin Iterations to Trim at Mach 8</h4>
+            <div class="nz-plots" style="grid-template-columns: minmax(0, 760px); justify-content: center; margin-bottom: 1rem;">
+              <a href="UCAH2026Fin_a_all_moving.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_a_all_moving.png" alt="Concept A: all-moving fin with a 960 mm root chord rotating about one radial hinge near 1.58 m" loading="lazy"></a>
+              <a href="UCAH2026Fin_b_split.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_b_split.png" alt="Concept B: split fin with a fixed swept strake and a 425 mm rectangular moving panel hinged near 1.79 m" loading="lazy"></a>
+              <a href="UCAH2026Fin_c_angled_split.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_c_angled_split.png" alt="Concept C, selected: angled split fin with a swept split line and a 620 mm moving panel hinged at 1.707 m" loading="lazy"></a>
+            </div>
+            <div class="nz-grid">
+              <table class="spec-table">
+                <thead><tr><th>Fin concept</th><th>Outcome</th></tr></thead>
+                <tbody>
+                  <tr><td>All-moving fin (960 mm root chord)</td><td>Gap between fin and body at deflection caused strong shocks and body heating</td></tr>
+                  <tr><td>Split fin, 425 mm rectangular moving panel</td><td>Over 60% L/D penalty at 8&deg; and still could not trim</td></tr>
+                  <tr><td>Angled split fin, 620 mm swept moving panel (selected)</td><td>Trims at Mach 8, &alpha; = 6&deg; with 4&deg; deflection and a 33% L/D penalty</td></tr>
+                </tbody>
+              </table>
+              <table class="spec-table">
+                <thead><tr><th>Trimmed point</th><th style="text-transform: none;">&alpha;</th><th style="text-transform: none;">&delta;<sub>trim</sub></th><th>L/D</th></tr></thead>
+                <tbody>
+                  <tr><td>Mach 8, 30 km</td><td>3&deg;</td><td>&minus;2.5&deg;</td><td>1.61</td></tr>
+                  <tr><td>Mach 8, 30 km (CFD)</td><td>6&deg;</td><td>&minus;4.0&deg;</td><td>2.05</td></tr>
+                  <tr><td>Mach 5, 30 km</td><td>6&deg;</td><td>&minus;5.1&deg;</td><td>1.81</td></tr>
+                  <tr><td>Mach 3, sea level</td><td>&minus;3&deg;</td><td>2.0&deg;</td><td>&minus;1.02</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="description">
+              <h2>About This Work</h2>
+              <p>The aerodynamic database came from steady, density-based ANSYS Fluent runs on a half-body model (k&#8211;&omega; SST, polyhedral cells adapted from about 4 to 13 million on shock density and pressure Hessian) at Mach 8 and 5 at 30 km and Mach 5 and 3 at sea level, sweeping angle of attack from &minus;15&deg; to 15&deg;. The center of pressure sits aft of the center of mass at every point, between 1.098 m and 1.298 m, so the vehicle is statically stable in pitch across the whole envelope. Untrimmed L/D peaks at about 3.6 at Mach 8 and 10&deg;.</p>
+              <p>Trim took three fin concepts. To find each trim point, the fin was deflected past trim until the pitching moment about the center of mass changed sign, and the trim deflection and coefficients were interpolated back from the two solutions. The trimmed coefficients then fed the trajectory optimizer so the reported range includes trim drag.</p>
+            </div>
+          </div>
+
+          <div class="model-wrapper nz-case">
+            <p class="section-label" style="margin-bottom: 0.25rem;">TRAJECTORY</p>
+            <h4 style="margin-top: 0;">Range Optimization with a 3-DOF Simulator</h4>
+            <div class="nz-plots">
+              <a href="UCAH2026TrajectoryTrimmed.png" target="_blank" rel="noopener"><img src="UCAH2026TrajectoryTrimmed.png" alt="Trimmed optimum trajectory: launch at 29 km, peak 29.9 km under the 30 km ceiling, impact at Mach 3.05 after 329 km" loading="lazy"></a>
+              <a href="UCAH2026TrajectoryUntrimmed.png" target="_blank" rel="noopener"><img src="UCAH2026TrajectoryUntrimmed.png" alt="Untrimmed optimum trajectory reaching 741 km with angle of attack steps of 3.1 degrees climb, 6.1 degrees glide and minus 3 degrees dive over 410 s" loading="lazy"></a>
+            </div>
+            <div class="description">
+              <h2>About This Work</h2>
+              <p>A MATLAB three-degree-of-freedom point-mass simulator flies the vehicle over a spherical Earth with inverse-square gravity and the 1976 Standard Atmosphere, interpolating the CFD lift and drag coefficients in Mach and angle of attack. The flight is split into three constant-&alpha; phases (pull-up climb, glide, terminal dive) defined by five variables. A grid search over 1,080 untrimmed and 320 trimmed candidates finds feasible starting points, and Nelder&ndash;Mead refinement maximizes range with penalties that enforce the 30 km ceiling and the Mach 3 impact. With trim drag included, the best trajectory reaches 329 km and impacts at Mach 3.05. The 15 g turn is available below about 9 km at &alpha; = 3&ndash;6&deg;, but a sustained turn cost too much energy to include in the range-optimal flight.</p>
+              <p>The left plot is the trimmed optimum used for the reported range. The right plot is the untrimmed optimum, which ignores trim drag and flies 741 km over about 410 s with a 3.1&deg; climb, 6.1&deg; glide and &minus;3&deg; dive. Its longer flight soaks more heat into the vehicle, so it is the conservative case used to size the thermal protection. The gap between 741 km and 329 km is the cost of trim drag. Click either plot to enlarge it.</p>
+            </div>
+          </div>
+
+          <div class="model-wrapper nz-case">
+            <p class="section-label" style="margin-bottom: 0.25rem;">THERMAL PROTECTION</p>
+            <h4 style="margin-top: 0;">Cutting the Wall from 51 mm to 21 mm</h4>
+            <div class="nz-plots" style="margin-bottom: 1rem;">
+              <a href="UCAH2026BodyLayup.png" target="_blank" rel="noopener"><img src="UCAH2026BodyLayup.png" alt="Body cross-section looking aft: black RCC skin, teal silica aerogel and a thin aluminum shell around the tungsten nose" loading="lazy"></a>
+              <a href="UCAH2026FinLayup.png" target="_blank" rel="noopener"><img src="UCAH2026FinLayup.png" alt="Fin cross-section: RCC skin, a thin aerogel layer and a hexagonal aluminum core" loading="lazy"></a>
+            </div>
+            <div class="nz-grid">
+              <table class="spec-table">
+                <thead><tr><th>Layup (mm)</th><th>Peak RCC</th><th>Internal at impact</th></tr></thead>
+                <tbody>
+                  <tr><td>3 RCC / 15 aerogel / 3 Al (21), selected</td><td>1023&ndash;1058 K</td><td>337&ndash;339 K</td></tr>
+                  <tr><td>3 RCC / 10 microporous silica / 3 Al (16)</td><td>1019&ndash;1054 K</td><td>343&ndash;345 K</td></tr>
+                  <tr><td>3 RCC / 5 MS / 7 aerogel / 3 Al (18)</td><td>1019&ndash;1054 K</td><td>342&ndash;345 K</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="description">
+              <h2>About This Work</h2>
+              <p>The cross-sections above show the layups as assigned in SolidWorks: RCC outside (black), silica aerogel (teal) and the aluminum structure inside, on the body (left) and the 14 mm fin (right). The heating model started from a MATLAB transient heat-flux solver for a 2D blunted wedge that has been used in government lab work. The team rewrote it in Python for an axisymmetric body: tangent-cone and Taylor&ndash;Maccoll edge conditions, Fay&ndash;Riddell stagnation heating on the nose, and laminar plus worst-case turbulent (Eckert) heating downstream. Along the way we found and fixed two errors in the original code: the stagnation enthalpy counted the freestream kinetic energy twice, and the wall enthalpy used the solid's specific heat instead of air's.</p>
+              <p>Instead of imposing a radiative-equilibrium wall temperature, the solver drives a 1D implicit conduction model of the layered wall with a surface energy balance, which captures the wall's thermal mass. Imposing the equilibrium temperature overpredicted structural temperatures by up to about 300 K. Run over the conservative 410 s untrimmed flight, moving the insulation outside the aluminum shell cut the wall from 51 mm to 21 mm while keeping the bay at 337&ndash;339 K at impact, an 11&ndash;13 K margin.</p>
+            </div>
+          </div>
+
+          <div class="model-wrapper nz-case">
+            <p class="section-label" style="margin-bottom: 0.25rem;">STRUCTURE &amp; INTEGRATION</p>
+            <h4 style="margin-top: 0;">Packaging, Mass and Fin FEA</h4>
+            <model-viewer src="UCAH2026Internals.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" style="margin-bottom: 1rem;"></model-viewer>
+            <div class="nz-plots" style="grid-template-columns: minmax(0, 480px); justify-content: center; margin-bottom: 1rem;">
+              <a href="UCAH2026ActuatorSection.png" target="_blank" rel="noopener"><img src="UCAH2026ActuatorSection.png" alt="Aft cross-section looking forward: three strain-wave actuators in a 120 degree cluster inside the 158 mm bore, aligned with the three fins" loading="lazy"></a>
+            </div>
+            <div class="nz-grid">
+              <table class="spec-table">
+                <thead><tr><th>Component</th><th>Mass (kg)</th><th>Cost ($)</th></tr></thead>
+                <tbody>
+                  <tr><td>Tungsten nose cone</td><td>46.570</td><td>8,382.60</td></tr>
+                  <tr><td>Tungsten bulkhead rack</td><td>39.870</td><td>7,176.60</td></tr>
+                  <tr><td>RCC skins (body and fins)</td><td>6.618</td><td>4,301.70</td></tr>
+                  <tr><td>Silica aerogel insulation</td><td>1.918</td><td>494.75</td></tr>
+                  <tr><td>6061-T6 aluminum structure</td><td>8.860</td><td>57.59</td></tr>
+                  <tr><td>Avionics and power distribution</td><td>0.367</td><td>4,200.00</td></tr>
+                  <tr><td>Thermal battery</td><td>1.250</td><td>2,000.00</td></tr>
+                  <tr><td>Actuators and drives (3 channels)</td><td>2.565</td><td>4,650.00</td></tr>
+                  <tr><td>Payload (furnished)</td><td>10.000</td><td>&mdash;</td></tr>
+                  <tr><td><strong>Modeled total</strong></td><td><strong>118.018</strong></td><td><strong>31,263.24</strong></td></tr>
+                </tbody>
+              </table>
+              <table class="spec-table">
+                <thead><tr><th>Fin FEA (1000 N, 50 N&middot;m hinge)</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Tip deflection</td><td>4.24 mm (0.69% of chord)</td></tr>
+                  <tr><td>Fin body von Mises</td><td>15&ndash;30 MPa</td></tr>
+                  <tr><td>Peak at unfilleted D-bore</td><td>143.2 MPa (fixture singularity)</td></tr>
+                  <tr><td>Fin layup</td><td>2.5 RCC / 1 aerogel / 7 Al core</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="description">
+              <h2>About This Work</h2>
+              <p>The model above shows the internals with the aft skin hidden: the tungsten nose and bulkhead rack, the forward GNC bay, thermal battery, centerline payload and aft actuator cluster. Rather than carry dead-weight ballast, the nose cone and the internal bulkhead rack are both pure tungsten. Together they hold every subsystem and put the center of mass at 1.08057 m against a 1.08 m target, with the modeled vehicle at 118.018 kg and 1.982 kg left for wiring, the umbilical, and the fin gears and bearings. Inside the 158 mm bore, shown in the aft section above, three Harmonic Drive strain-wave actuators sit in a 120&deg; axial cluster and drive the fins through 2:1 bevel gears for 56 N&middot;m per fin, covering the 17.8 N&middot;m trim peak and the 50 N&middot;m CFD hinge load. A conservative 15 g estimate reaches 86.1 N&middot;m, so the gear ratio is the next thing to refine.</p>
+              <p>A SolidWorks static study of the moving fin, with bonded RCC, aerogel and aluminum bodies and the D-bore fixed, gives 4.24 mm of tip deflection and 15&ndash;30 MPa through the fin body. The 143.2 MPa peak sits on the sharp edge of the idealized rigid fixture, so it is read as a singularity rather than a real stress.</p>
+            </div>
+          </div>
+
+          <div class="model-wrapper nz-case">
+            <p class="section-label" style="margin-bottom: 0.25rem;">NEXT STEPS</p>
+            <h4 style="margin-top: 0;">Validation Plan</h4>
+            <div class="description">
+              <h2>About This Work</h2>
+              <p>Without a Mach 5&ndash;8 facility available during the design, verification relied on CFD mesh refinement, the corrected thermal code and FEA. The proposed validation is a roughly 1:10 scale (0.2 m) sting-mounted model in a Mach 5&ndash;6 Ludwieg tube and a reflected shock tunnel replicating Mach 8 at 30 km, with schlieren shock angles compared against numerical schlieren from Fluent to within about 1&deg;, followed by boosted flight tests checked against the 3-DOF trajectory code. Full-body sideslip CFD, gear-ratio refinement and fin prototype testing remain before flight.</p>
+            </div>
+          </div>
+
+          <div class="model-wrapper">
+            <h4 style="margin-top: 0;">2026 Final Design Report</h4>
+            <iframe src="UCAH2026Report.pdf" class="pdf-viewer" title="UCAH 2026 Design Report PDF Document"></iframe>
+            <div class="description">
+              <h2>About This Document</h2>
+              <p>This is the final design report our team submitted to UCAH for the 2026 Undergraduate Hypersonic Flight Design Competition.</p>
+              <a href="UCAH2026Report.pdf" class="btn btn-ghost" download>Download Design Report (PDF)</a>
+            </div>
           </div>
         </div>
-        <div class="model-wrapper">
-          <h4 style="margin-top: 0;">2025 Projectile Final Design</h4>
-          <model-viewer src="COMAssembly.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
-          <div class="description">
-            <h2>About This Hardware</h2>
-            <p>This is the model used to determine the center of mass of the projectile. In this rendering, it is missing winglets, the rear payload, and the rear plate for viewing purposes. Notable features include the thick insulation on the wings to protect the internal components from extreme heat, the multiple metal bulkheads to maintain structural stability, and the flight computer tucked in the front of the projectile.</p>
+
+        <div id="ucah-2025" class="subtab-panel" role="tabpanel">
+          <p class="subtab-intro">2025 brief: a ground-launched Mach 6 projectile that stays below 9 km, demonstrates a 15 g maneuver and impacts at Mach 2 or faster. Our answer was a 0.54 m, 22 kg osculating-cone waverider with an L/D of about 3 at Mach 6.</p>
+          <h3>Team Member</h3>
+          <p class="sheet-meta">Fall 2025 | Corke Lab, Notre Dame, IN</p>
+          <ul>
+            <li>Co-authored a design report on a high L/D (3+), low-altitude waverider projectile design.</li>
+            <li>Developed MATLAB scripts to parametrically iterate projectile geometries and analyzed CFD performance in ANSYS Fluent.</li>
+            <li>Fabricated 3D-printed models to experimentally validate shock angles and surface thermal loads in a Mach 6 Ludwieg wind tunnel.</li>
+          </ul>
+          <!-- Side-by-Side Image Gallery -->
+          <div class="model-wrapper">
+            <h4 style="margin-top: 0;">Schlieren Wind Tunnel Validation</h4>
+          
+            <div class="image-grid-two">
+              <img src="LogStreamwiseSchlieren.png" alt="ANSYS Fluent Results">
+              <img src="SchlierenMarked.png" alt="Wind Tunnel Results">
+            </div>
+
+            <div class="description">
+              <h2>About These Images</h2>
+              <p>The image on the left is the calculated logarithmic streamwise Schlieren off the bow of the projectile at the same Mach 5.83 as the wind tunnel in ANSYS Fluent. On the right is our experimental results taken with self-aligned focusing imagery with red arrows to highlight the schlieren lines as they are difficult to see. The results show that the CFD results were correct. [The right image may be cropped improperly, if so click and drag the image slightly to see the shock gradients.]</p>
+            </div>
+          </div>
+          <!-- Side-by-Side Image Gallery -->
+          <div class="model-wrapper">
+            <h4 style="margin-top: 0;">FLIR Wind Tunnel Validation</h4>
+          
+            <div class="image-grid-two">
+              <img src="wallTemperature.png" alt="ANSYS Fluent Wall Temperature Results">
+              <img src="Run1.jpg" alt="Wind Tunnel FLIR Results">
+            </div>
+
+            <div class="description">
+              <h2>About These Images</h2>
+              <p>The image on the left is the wall temperature on the surface of the projectile at Mach 5.83 in ANSYS Fluent. On the right is one image captured by a FLIR X8581 high speed camera and then processed using a MATLAB script I developed to show temperature gradients in color. The results generally showed that the CFD was validated, although there were many discrepancies, as shown in the above images in particular. We could not determine the exact reason for these discrepancies on the upper surface of the model. </p>
+            </div>
+          </div>
+          <div class="model-wrapper">
+            <h4 style="margin-top: 0;">2025 Projectile Final Design</h4>
+            <model-viewer src="COMAssembly.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+            <div class="description">
+              <h2>About This Hardware</h2>
+              <p>This is the model used to determine the center of mass of the projectile. In this rendering, it is missing winglets, the rear payload, and the rear plate for viewing purposes. Notable features include the thick insulation on the wings to protect the internal components from extreme heat, the multiple metal bulkheads to maintain structural stability, and the flight computer tucked in the front of the projectile.</p>
+            </div>
+          </div>
+          <!-- PDF Viewer for UCAH Tab -->
+          <div class="model-wrapper">
+            <h4 style="margin-top: 0;">2025 Final Design Report</h4>
+            <iframe src="DesignReport.pdf" class="pdf-viewer" title="UCAH Design Report PDF Document"></iframe>
+            <div class="description">
+              <h2>About This Document</h2>
+              <p>This is the final design report submitted for consideration to UCAH. It ultimately was not selected to progress in the competition.</p>
+              <a href="DesignReport.pdf" class="btn btn-ghost" download>Download Design Report (PDF)</a>
+            </div>
           </div>
         </div>
-        <!-- PDF Viewer for UCAH Tab -->
-        <div class="model-wrapper">
-          <h4 style="margin-top: 0;">2025 Final Design Report</h4>
-          <iframe src="DesignReport.pdf" class="pdf-viewer" title="UCAH Design Report PDF Document"></iframe>
-          <div class="description">
-            <h2>About This Document</h2>
-            <p>This is the final design report submitted for consideration to UCAH. It ultimately was not selected to progress in the competition.</p>
-            <a href="DesignReport.pdf" class="btn btn-ghost" download>Download Design Report (PDF)</a>
-          </div>
-        </div>
-        
       </div>
 
       <!-- Tab Content: Shock Tunnel -->
@@ -907,12 +1098,16 @@
       <h2 class="section-heading">Experience at a glance.</h2>
       <ul class="timeline">
         <li>
+          <span class="tl-date">Sep 2026 — Dec 2026</span>
+          <span class="tl-role">Project Team Lead, UCAH Hypersonic Flight Competition, Corke Lab</span>
+        </li>
+        <li>
           <span class="tl-date">Jan 2026 — Present</span>
           <span class="tl-role">Research Assistant, Corke Lab (Mach 10 Shock Tunnel)</span>
         </li>
         <li>
-          <span class="tl-date">Sep 2025 — Present</span>
-          <span class="tl-role">Project Team Lead, UCAH Hypersonic Flight Competition, Corke Lab</span>
+          <span class="tl-date">Fall 2025</span>
+          <span class="tl-role">Team Member, UCAH Hypersonic Flight Competition, Corke Lab</span>
         </li>
         <li>
           <span class="tl-date">Sep 2025 — May 2026</span>
