@@ -8,363 +8,231 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
 
 <!-- Import the model-viewer component for 3D models -->
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
 
 <style>
-  /* Minimalist Dark Theme Overrides */
   :root {
-    --bg-color: #0a0a0a;
-    --text-primary: #f5f5f5;
-    --text-secondary: #a3a3a3;
-    --accent-color: #ffffff;
-    --border-color: #262626;
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --surface-2: #F1F1EE;
+    --ink: #16181D;
+    --ink-2: #3F444C;
+    --muted: #5B616B;
+    --line: #E3E3DE;
+    --line-strong: #C9C9C2;
+    --accent: #1D4ED8;
+    --accent-ink: #1E3A8A;
+    /* legacy names kept so older markup still resolves */
+    --bg-color: var(--bg);
+    --text-primary: var(--ink);
+    --text-secondary: var(--muted);
+    --accent-color: var(--accent);
+    --border-color: var(--line);
   }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; margin: 0; -webkit-text-size-adjust: 100%; }
+  img { max-width: 100%; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-ink); text-decoration: underline; }
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; line-height: 1.2; margin: 0 0 1rem; color: var(--ink); letter-spacing: -0.01em; }
 
-  body {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-    margin: 0;
-    padding: 0;
-  }
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 20; background: rgba(250,250,248,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .header-inner { max-width: 1248px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; justify-content: space-between; align-items: center; }
+  .brand { color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
+  .brand:hover { color: var(--ink); text-decoration: none; }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 0.95rem; }
+  .site-nav a { color: var(--ink-2); white-space: nowrap; }
+  .site-nav a:hover { color: var(--ink); }
+  .site-nav .nav-cta { color: #fff; background: var(--ink); padding: 7px 14px; border-radius: 6px; }
+  .site-nav .nav-cta:hover { color: #fff; background: #000; text-decoration: none; }
 
-  a {
-    color: var(--text-primary);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
+  /* Sections */
+  .section { padding: 72px 24px; border-bottom: 1px solid var(--line); }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+  .section-heading { font-size: 2rem; margin-bottom: 2rem; }
 
-  a:hover {
-    color: var(--text-secondary);
-  }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 6px; font-weight: 500; font-size: 0.95rem; color: var(--ink); background: var(--surface); transition: background 0.2s, border-color 0.2s; }
+  .btn:hover { border-color: var(--ink); text-decoration: none; color: var(--ink); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+  .description .btn { margin-top: 0.5rem; }
 
-  h1, h2, h3, h4 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    margin-bottom: 1rem;
-  }
+  /* Hero */
+  .hero { padding-top: 64px; padding-bottom: 56px; }
+  .hero-content { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .hero-text { flex: 1 1 440px; min-width: 0; }
+  .hero-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.02em; color: var(--muted); margin: 0 0 12px; text-transform: uppercase; }
+  .hero-title { font-size: clamp(2.4rem, 6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .hero-desc { color: var(--ink-2); font-size: 1.1rem; max-width: 580px; margin: 0 0 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-figure { flex: 1 1 480px; min-width: 0; margin: 0; }
+  .hero-figure .frame { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .hero-figure img { display: block; width: 100%; height: auto; }
 
-  .site-header {
-    padding: 2rem 5%;
-    border-bottom: 1px solid var(--border-color);
-  }
+  .stat-band { background: var(--surface); border-bottom: 1px solid var(--line); padding: 28px 24px; }
+  .stat-band .section-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .stat-band strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
+  .stat-band span { font-size: 0.9rem; color: var(--muted); }
 
-  .header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+  /* Project cards */
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-bottom: 64px; }
+  .project-card { display: flex; flex-direction: column; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; color: var(--ink); cursor: pointer; padding: 0; font: inherit; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .project-card:hover, .project-card:focus-visible { border-color: var(--ink); box-shadow: 0 6px 24px rgba(22,24,29,0.08); transform: translateY(-2px); }
+  .project-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .project-card .pc-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .pc-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .pc-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+  .pc-text { color: var(--ink-2); }
+  .pc-nums { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--ink); margin-top: 4px; }
+  .pc-link { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 500; }
 
-  .site-nav a {
-    margin-left: 2rem;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
+  /* Project tabs (case study switcher) */
+  .tab-buttons { display: flex; gap: 8px; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: thin; }
+  .tab-btn { flex: 0 0 auto; background: none; border: 1px solid transparent; color: var(--ink-2); min-height: 44px; padding: 8px 16px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; border-radius: 6px; white-space: nowrap; }
+  .tab-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+  .tab-btn.active { color: #fff; background: var(--ink); border-color: var(--ink); }
+  .tab-content { display: none; animation: fadeIn 0.3s ease; background: var(--surface); padding: clamp(20px, 4vw, 44px); border: 1px solid var(--line); border-radius: 12px; }
+  .tab-content.active { display: block; }
+  .tab-content > h3, .subtab-panel > h3 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+  .sheet-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--muted); margin: 0 0 1.25rem; }
+  .tab-content ul { padding-left: 1.2rem; }
+  .tab-content li { margin-bottom: 0.6rem; color: var(--ink-2); }
 
-  .section {
-    padding: 6rem 5%;
-    border-bottom: 1px solid var(--border-color);
-  }
+  /* Content blocks */
+  .model-wrapper { margin: 2rem 0; padding: clamp(16px, 3vw, 28px); background: var(--surface); border-radius: 10px; border: 1px solid var(--line); }
+  .model-wrapper .model-wrapper { border-color: var(--line); }
+  .model-wrapper > h4 { font-size: 1.25rem; }
+  .desc-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin: 1.5rem 0 0.5rem; }
+  .description p { color: var(--ink-2); max-width: 75ch; }
+  .description li { max-width: 75ch; }
 
-  .section-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+  /* 3D models: poster first, load on click */
+  model-viewer { display: block; width: 100%; height: 420px; background-color: var(--surface-2); border-radius: 8px; outline: none; --poster-color: var(--surface-2); }
+  .mv-load { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 6px; font: 500 0.95rem 'Inter', sans-serif; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 10px rgba(22,24,29,0.12); }
+  .mv-load:hover { background: var(--ink); color: #fff; }
+  .mv-load[disabled] { opacity: 0.7; cursor: progress; }
+  @media (max-width: 600px) { model-viewer { height: 300px; } }
 
-  .section-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-  }
+  /* Documents */
+  .doc-card { display: flex; gap: 20px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); max-width: 640px; }
+  .doc-card:hover { border-color: var(--ink); text-decoration: none; color: var(--ink); }
+  .doc-card img { width: 96px; height: auto; border: 1px solid var(--line); background: #fff; flex: 0 0 auto; }
+  .doc-card strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+  .doc-card > span > span { display: block; font-size: 0.9rem; color: var(--muted); }
+  .doc-card strong { color: var(--ink); }
+  .doc-card .doc-open { display: block; margin-top: 6px; color: var(--accent); font-weight: 500; font-size: 0.95rem; }
+  .doc-image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 
-  .btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.9rem;
-    margin-right: 1rem;
-    margin-top: 2rem;
-    transition: all 0.3s ease;
-  }
+  /* Figures */
+  .fig { margin: 0; }
+  .fig a { display: block; }
+  .fig img { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; border: 1px solid var(--line); }
+  .fig figcaption { margin-top: 8px; font-size: 0.85rem; line-height: 1.45; color: var(--ink-2); }
+  .fig figcaption b { color: var(--ink); font-weight: 600; }
 
-  .btn:hover {
-    background-color: var(--text-primary);
-    color: var(--bg-color);
-  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+  .chips li { background: var(--surface); padding: 0.4rem 0.9rem; border-radius: 50px; font-size: 0.85rem; border: 1px solid var(--line); color: var(--ink-2); }
 
-  /* Tab Navigation Styling */
-  .tab-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 3rem 0 2rem 0;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 10px;
-  }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .tl-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--muted); }
 
-  .tab-btn {
-    background: none;
-    border: 1px solid transparent;
-    color: var(--text-secondary);
-    padding: 10px 20px;
-    cursor: pointer;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-  }
+  .about-grid { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .about-portrait { width: 200px; height: 250px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex: 0 0 auto; }
+  .about-text { flex: 1 1 420px; min-width: 0; }
+  .about-text > p { font-size: 1.05rem; color: var(--ink-2); max-width: 720px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; font-size: 0.95rem; }
+  .facts strong { display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 
-  .tab-btn:hover {
-    color: var(--text-primary);
-  }
+  .contact { background: var(--ink); color: var(--bg); border-bottom: none; }
+  .contact .section-heading { color: #fff; margin-bottom: 0.5rem; }
+  .contact .section-label, .contact .section-sub { color: #B9BDC4; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 1.5rem; font-family: 'IBM Plex Mono', monospace; }
+  .contact-links a { color: #fff; }
+  .contact-links a:hover { color: #C7D2FE; }
+  .site-footer { padding: 20px 24px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: #B9BDC4; background: var(--ink); border-top: 1px solid #2A2D33; }
 
-  .tab-btn.active {
-    color: var(--bg-color);
-    background-color: var(--accent-color);
-    border-radius: 4px;
-  }
-
-  /* Tab Content Styling */
-  .tab-content {
-    display: none;
-    animation: fadeIn 0.4s ease;
-    background: #141414;
-    padding: 2.5rem;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-  }
-
-  .tab-content.active {
-    display: block;
-  }
-
-  .sheet-meta {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
-  }
-
-  .tab-content ul {
-    padding-left: 1.2rem;
-  }
-
-  .tab-content li {
-    margin-bottom: 0.75rem;
-    color: #cccccc;
-  }
-
-  /* 3D Model Viewer and Document Wrapper Styling */
-  .model-wrapper {
-    margin: 2rem 0;
-    padding: 1rem;
-    background: #1f1f1f;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-  }
-
-  model-viewer {
-    width: 100%;
-    height: 400px;
-    background-color: #141414;
-    border-radius: 4px;
-    outline: none;
-  }
-
-  .pdf-viewer {
-    width: 100%;
-    height: 500px;
-    border: none;
-    border-radius: 4px;
-    background-color: #141414;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-  }
-
-  .chips li {
-    background: #1f1f1f;
-    padding: 0.5rem 1rem;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    border: 1px solid var(--border-color);
-  }
-
-  .timeline {
-    list-style: none;
-    padding: 0;
-  }
-
-  .timeline li {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .tl-date {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-  }
-
-  .contact-links {
-    display: flex;
-    gap: 2rem;
-    margin-top: 2rem;
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  .site-footer {
-    padding: 2rem 5%;
-    text-align: center;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-  }
-  /* Hero Split Layout & Image Styling */
-  .hero-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-  }
-
-  .hero-text {
-    flex: 1;
-  }
-
-  .hero-image-wrapper {
-    flex-shrink: 0;
-  }
-
-  .hero-portrait {
-    width: 280px;
-    height: 360px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-  }
-
-  @media (max-width: 868px) {
-    .hero-content {
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 2rem;
-    }
-    .hero-portrait {
-      width: 200px;
-      height: 260px;
-    }
-  }
-  /* Side-by-Side Image Grid */
-  .image-grid-two {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .image-grid-two img {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-  }
-
-  @media (max-width: 600px) {
-    .image-grid-two {
-      grid-template-columns: 1fr;
-    }
-  }
+  /* Legacy image grids */
+  .image-grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .image-grid-two img { width: 100%; height: 280px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+  .image-grid-two .fig img { height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #111; }
+  @media (max-width: 600px) { .image-grid-two { grid-template-columns: 1fr; } .image-grid-two .fig img { height: auto; } }
 
   /* Nozzle case study */
-  .nz-fig { width: 100%; height: auto; display: block; background: #141414; border-radius: 4px; padding: 1rem 0; }
-  .nz-axis { stroke: #525252; stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .nz-old { fill: none; stroke: #737373; stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
-  .nz-new { fill: rgba(245,245,245,0.08); stroke: #f5f5f5; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-  .nz-joint { stroke: #a3a3a3; stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-  .nz-dim { stroke: #f5f5f5; stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .nz-dim-old { stroke: #737373; }
-  .nz-lab { fill: #a3a3a3; font-family: 'IBM Plex Mono', monospace; font-size: 46px; }
-  .nz-lab-old { fill: #737373; }
-  .nz-lab-dark { fill: #0a0a0a; }
-  .nz-bar { fill: #f5f5f5; }
-  .nz-bar-soft { fill: #737373; }
-  .nz-bar-start { fill: #a3a3a3; }
-  .nz-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.75rem 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--text-secondary); }
-  .nz-key { display: inline-block; width: 18px; height: 0; margin-right: 0.5rem; vertical-align: middle; border-top: 2px solid #f5f5f5; }
-  .nz-key-old { border-top: 2px dashed #737373; }
-  .nz-key-bar { height: 10px; border: none; background: #f5f5f5; }
-  .nz-key-start { height: 10px; border: none; background: #a3a3a3; }
-  .nz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
-  .spec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: #141414; border-radius: 4px; }
-  .spec-table th, .spec-table td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
-  .spec-table th { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-  .spec-table td { color: #cccccc; }
-  @media (max-width: 600px) { .tab-content { padding: 1.25rem; } .nz-grid { grid-template-columns: 1fr; } .spec-table { font-size: 0.78rem; } }
-  @media (max-width: 600px) { #ucah-2026 .spec-table th, #ucah-2026 .spec-table td { padding: 0.45rem 0.4rem; overflow-wrap: anywhere; } }
-  /* Shock tunnel sub-sections */
+  .nz-fig { width: 100%; height: auto; display: block; background: var(--surface-2); border-radius: 6px; padding: 1rem 0; }
+  .nz-axis { stroke: #8A8F98; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .nz-old { fill: none; stroke: #8A8F98; stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+  .nz-new { fill: rgba(29,78,216,0.10); stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .nz-joint { stroke: #5B616B; stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+  .nz-dim { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .nz-dim-old { stroke: #8A8F98; }
+  .nz-lab { fill: var(--ink-2); font-family: 'IBM Plex Mono', monospace; font-size: 46px; }
+  .nz-lab-old { fill: #6B7079; }
+  .nz-lab-dark { fill: #ffffff; }
+  .nz-bar { fill: var(--accent); }
+  .nz-bar-soft { fill: #93A8E8; }
+  .nz-bar-start { fill: #5B616B; }
+  .nz-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.75rem 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  .nz-key { display: inline-block; width: 18px; height: 0; margin-right: 0.5rem; vertical-align: middle; border-top: 2px solid var(--accent); }
+  .nz-key-old { border-top: 2px dashed #8A8F98; }
+  .nz-key-bar { height: 10px; border: none; background: var(--accent); }
+  .nz-key-start { height: 10px; border: none; background: #5B616B; }
+  .nz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .table-scroll { overflow-x: auto; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .spec-table th, .spec-table td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .spec-table th { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-2); }
+  .spec-table td { color: var(--ink-2); }
+  @media (max-width: 600px) { .nz-grid { grid-template-columns: 1fr; } .spec-table { font-size: 0.8rem; } .spec-table th, .spec-table td { padding: 0.45rem 0.4rem; overflow-wrap: anywhere; } }
+
+  /* Stat strips */
   .st-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1.5rem 0 0.5rem; }
-  .st-summary div { background: #1a1a1a; border: 1px solid var(--border-color); border-radius: 4px; padding: 0.75rem 1rem; }
-  .st-summary strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 600; }
-  .st-summary span { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); }
-  .subtab-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-color); margin: 2.25rem 0 0.6rem; }
-  .subtab-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 1.75rem; padding: 10px; background: #1a1a1a; border: 1px solid var(--border-color); border-radius: 8px; }
-  .subtab-btn { background: #141414; border: 1px solid var(--border-color); color: var(--text-primary); padding: 10px 20px; border-radius: 6px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 500; transition: all 0.2s ease; }
-  .subtab-btn:hover { border-color: var(--accent-color); }
-  .subtab-btn.active { color: var(--bg-color); background-color: var(--accent-color); border-color: var(--accent-color); }
-  @media (max-width: 600px) { .subtab-btn { font-size: 0.95rem; padding: 8px 14px; flex: 1 1 auto; } }
+  .st-summary div, .nz-stats div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem; }
+  .st-summary strong, .nz-stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 600; }
+  .st-summary span, .nz-stats span { font-size: 0.8rem; color: var(--muted); line-height: 1.4; display: block; }
+  .nz-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+
+  /* Sub-sections */
+  .subtab-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.5rem; }
+  .subtab-buttons { display: flex; gap: 6px; margin: 0 0 1.75rem; padding: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .subtab-btn { flex: 0 0 auto; background: transparent; border: 1px solid transparent; color: var(--ink-2); min-height: 40px; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; white-space: nowrap; }
+  .subtab-btn:hover { color: var(--ink); background: var(--surface); }
+  .subtab-btn.active { color: var(--ink); background: var(--surface); border-color: var(--line-strong); box-shadow: 0 1px 2px rgba(22,24,29,0.06); }
   .subtab-panel { display: none; animation: fadeIn 0.3s ease; }
   .subtab-panel.active { display: block; }
-  .subtab-intro { color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 70ch; }
+  .subtab-intro { color: var(--ink-2); margin-bottom: 1.25rem; max-width: 70ch; }
   .st-plots-wide { grid-template-columns: 1fr !important; }
-  .st-flow { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; margin-bottom: 1rem; list-style: none; padding-left: 0 !important; counter-reset: stflow; }
-  .st-flow li { counter-increment: stflow; flex: 1 1 170px; background: #141414; border: 1px solid var(--border-color); border-radius: 4px; padding: 0.75rem 1rem; margin: 0 !important; font-size: 0.85rem; color: var(--text-secondary); }
-  .st-flow li::before { content: counter(stflow, decimal-leading-zero); display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--accent-color); }
-  .st-flow li strong { display: block; color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 0.2rem; }
-  .nz-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
-  .nz-stats div { background: #141414; border: 1px solid var(--border-color); border-radius: 4px; padding: 0.75rem 1rem; }
-  .nz-stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 600; }
-  .nz-stats span { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); }
-  .nz-plots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .nz-plots img { width: 100%; height: auto; display: block; background: #ffffff; border-radius: 4px; border: 1px solid var(--border-color); }
-  @media (max-width: 600px) { .nz-plots { grid-template-columns: 1fr; } }
-  .nz-section { width: 100%; height: auto; display: block; margin-top: 1rem; border-radius: 4px; border: 1px solid var(--border-color); }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .st-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.5rem; margin: 0 0 1rem; list-style: none; padding-left: 0 !important; counter-reset: stflow; }
+  .st-flow li { counter-increment: stflow; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem; margin: 0 !important; font-size: 0.85rem; color: var(--ink-2); }
+  .st-flow li::before { content: counter(stflow, decimal-leading-zero); display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--accent); }
+  .st-flow li strong { display: block; color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 0.2rem; }
+  .nz-plots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 0.5rem; }
+  .nz-plots > a img { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; border: 1px solid var(--line); }
+  @media (max-width: 700px) { .nz-plots { grid-template-columns: 1fr; } }
+  .nz-section { width: 100%; height: auto; display: block; margin-top: 1rem; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
 
-  @media (max-width: 768px) {
-    .timeline li {
-      grid-template-columns: 1fr;
-      gap: 0.5rem;
-    }
-    .header-inner {
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .site-nav a {
-      margin-left: 1rem;
-      margin-right: 1rem;
-    }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+  @media (max-width: 760px) {
+    .header-inner { padding: 10px 16px; }
+    .site-nav { gap: 14px; font-size: 0.9rem; overflow-x: auto; }
+    .site-nav .nav-hide-sm { display: none; }
+  }
+  @media (max-width: 420px) {
+    .site-nav .nav-hide-xs { display: none; }
+    .brand { font-size: 1rem; }
+    .site-nav { gap: 12px; }
+    .site-nav .nav-cta { padding: 6px 10px; }
+    .section { padding: 48px 16px; }
+    .stat-band { padding: 24px 16px; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
+    .section-heading { font-size: 1.6rem; }
   }
 </style>
 </head>
@@ -373,15 +241,14 @@
 <!-- ============ NAV ============ -->
 <header class="site-header">
   <div class="header-inner">
-    <a href="#top" class="brand">
-      <strong>SV</strong> | AEROSPACE ENG.
-    </a>
+    <a href="#top" class="brand">Sebastian Viegas</a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#about">About</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
+      <a href="#about" class="nav-hide-xs">About</a>
+      <a href="#experience" class="nav-hide-sm">Experience</a>
+      <a href="#skills" class="nav-hide-sm">Skills</a>
       <a href="#contact">Contact</a>
+      <a href="Viegas_Sebastian_Resume 12:1:26.pdf" class="nav-cta" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </div>
 </header>
@@ -392,52 +259,78 @@
   <section class="section hero" id="hero">
     <div class="section-inner hero-content">
       <div class="hero-text">
-        <h1 class="hero-title" style="font-size: 4rem; margin-bottom: 0.5rem;">Sebastian Viegas</h1>
-        <p class="hero-role" style="font-size: 1.5rem; color: var(--text-secondary);">Aerospace Engineering — CubeSats, Hypersonics &amp; Propulsion</p>
-        <p class="hero-desc" style="max-width: 600px; margin-top: 1.5rem;">
-          Undergraduate at the University of Notre Dame designing, simulating, and fabricating
-          flight hardware — from modular satellite mechanisms to Mach 6–8 hypersonic projectiles
-          and liquid rocket engine components.
-        </p>
+        <p class="hero-kicker">B.S. Aerospace Engineering · University of Notre Dame · Class of 2028</p>
+        <h1 class="hero-title">Sebastian Viegas</h1>
+        <p class="hero-desc">Undergraduate designing, simulating, and fabricating aerospace hardware: a Mach 10 free-piston shock tunnel, Mach 6&ndash;8 hypersonic projectiles, modular satellite mechanisms, and liquid rocket engine components.</p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="Viegas_Sebastian_Resume 12:1:26.pdf" class="btn btn-ghost" download>Download Résumé (PDF)</a>
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="Viegas_Sebastian_Resume 12:1:26.pdf" class="btn" download>Download résumé (PDF)</a>
         </div>
       </div>
-      <div class="hero-image-wrapper">
-        <img src="sviegas@nd.edu-0.jpg" alt="Sebastian Viegas" class="hero-portrait">
-      </div>
+      <figure class="hero-figure fig">
+        <div class="frame"><img src="ConicalNozzleSection.png" alt="Section view of the Mach 10 conical nozzle assembly, from the converging insert and throat to the sliding exit piece" width="1962" height="694"></div>
+        <figcaption>Mach 10 conical nozzle assembly, section view. 6&deg; half-angle, &#8960;8.5 mm throat, area ratio 2390.</figcaption>
+      </figure>
     </div>
   </section>
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
+
+  <section class="stat-band" aria-label="Key results">
     <div class="section-inner">
-      <p class="section-label">01 — ABOUT</p>
-      <h2>Building things that fly, spin, and go very fast.</h2>
-      <p style="max-width: 800px; margin-bottom: 2rem;">
-        I'm a Bachelor of Science candidate in Aerospace Engineering at the University of
-        Notre Dame (Class of 2028), minoring in Engineering Corporate Practice, with a 3.64/4.00 GPA.
-        My work spans four labs and teams: satellite mechanisms, hypersonic
-        aerodynamics, shock-tunnel facility design, and liquid propulsion. The common
-        thread is taking a system from CAD and hand analysis through simulation to a physical,
-        tested part.
-      </p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.9rem;">
-        <div><strong style="color: var(--text-secondary); display: block;">Expected Grad.</strong>May 2028</div>
-        <div><strong style="color: var(--text-secondary); display: block;">GPA</strong>3.64 / 4.00</div>
-        <div><strong style="color: var(--text-secondary); display: block;">Minor</strong>Engineering Corporate Practice</div>
-        <div><strong style="color: var(--text-secondary); display: block;">Languages</strong>Fluent Portuguese, Intermediate French</div>
-      </div>
+      <div><strong>Mach 10</strong><span>Shock tunnel nozzle exit, ~46 km flight condition</span></div>
+      <div><strong>1.8 ms</strong><span>Predicted shock tunnel test time</span></div>
+      <div><strong>329 km</strong><span>UCAH 2026 trimmed glide range</span></div>
+      <div><strong>FoS 4.6</strong><span>Driver tube FEA at 50 MPa</span></div>
     </div>
   </section>
 
   <!-- ============ PROJECTS ============ -->
   <section class="section" id="projects">
     <div class="section-inner">
-      <p class="section-label">02 — PROJECTS</p>
-      <h2 class="section-heading">Hardware &amp; Research.</h2>
-      
-      <!-- Tab Navigation -->
+      <h2 class="section-heading">Projects</h2>
+      <div class="project-grid">
+        <button type="button" class="project-card" onclick="showProject('shocktunnel')">
+          <img src="poster-facility.jpg" alt="Full shock tunnel facility CAD assembly" width="1200" height="675" loading="lazy">
+          <span class="pc-body">
+            <span class="pc-meta">Corke Lab · Research Assistant · 2026&ndash;Present</span>
+            <span class="pc-title">Mach 10 Free-Piston Reflected Shock Tunnel</span>
+            <span class="pc-text">Set the tunnel's operating condition, designed the hypersonic nozzle, ran structural FEA and modelled driver recoil.</span>
+            <span class="pc-nums">4700 K · 22 MPa · 1.8 ms test time</span>
+            <span class="pc-link">Read case study &rarr;</span>
+          </span>
+        </button>
+        <button type="button" class="project-card" onclick="showProject('ucah')">
+          <img src="poster-ucah2026.jpg" alt="UCAH 2026 glide projectile CAD" width="1200" height="675" loading="lazy">
+          <span class="pc-body">
+            <span class="pc-meta">Corke Lab · Team Lead 2026 · Member 2025</span>
+            <span class="pc-title">UCAH Hypersonic Projectile Competition</span>
+            <span class="pc-text">Led a five-person team to a Mach 8 glide projectile that met every quantitative requirement of the 2026 brief.</span>
+            <span class="pc-nums">329 km range · Mach 3.05 impact · 4&deg; trim</span>
+            <span class="pc-link">Read case study &rarr;</span>
+          </span>
+        </button>
+        <button type="button" class="project-card" onclick="showProject('irishsat')">
+          <img src="poster-cubesat.jpg" alt="IrishSat modular 2U CubeSat CAD" width="1200" height="675" loading="lazy">
+          <span class="pc-body">
+            <span class="pc-meta">IrishSat · Mechanisms Lead · 2024&ndash;Present</span>
+            <span class="pc-title">Modular CubeSat Mechanisms</span>
+            <span class="pc-text">Architected IrishSat's first fully modular CubeSat and designed its reaction wheels and deployables.</span>
+            <span class="pc-nums">Any-axis rotation within 7&deg;/s · 2U prototype</span>
+            <span class="pc-link">Read case study &rarr;</span>
+          </span>
+        </button>
+        <button type="button" class="project-card" onclick="showProject('rocketry')">
+          <img src="poster-test-stand.jpg" alt="Static test stand CAD" width="1200" height="675" loading="lazy">
+          <span class="pc-body">
+            <span class="pc-meta">ND Rocketry · Liquid Propulsion · 2025&ndash;2026</span>
+            <span class="pc-title">Graphite Throat Insert &amp; Test Stand</span>
+            <span class="pc-text">Designed a graphite nozzle insert for Engine Genesis and built the static test stand for the hybrid Engine Alpha.</span>
+            <span class="pc-nums">3350 K · 400 psi · 200 lbf FEA</span>
+            <span class="pc-link">Read case study &rarr;</span>
+          </span>
+        </button>
+      </div>
+
+      <h3 id="case-studies" class="section-label" style="font-family: 'IBM Plex Mono', monospace; font-weight: 500;">Case studies</h3>
       <div class="tab-buttons" role="tablist">
         <button class="tab-btn active" onclick="openTab(event, 'shocktunnel')" role="tab">Free Piston Reflected Shock Tunnel</button>
         <button class="tab-btn" onclick="openTab(event, 'ucah')" role="tab">UCAH Hypersonic Projectile Flight Competition</button>
@@ -459,9 +352,9 @@
         <!-- 3D Model Viewer for Reaction Wheel Module -->
         <div class="model-wrapper">
           <h4 style="margin-top: 0;">Reaction Wheel Module</h4>
-          <model-viewer src="Mk2RWCage.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+          <model-viewer data-src="Mk2RWCage.glb" poster="poster-reaction-wheel.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (2.2 MB)</button></model-viewer>
           <div class="description">
-            <h2>About This Hardware</h2>
+            <h5 class="desc-label">About This Hardware</h5>
             <p>The Reaction Wheel Module provides momentum to actively control the CubeSat's attitude. Three of these modules are positioned across different axes to ensure complete three-dimensional directional control. The assembly features a thin aluminum cage housing a steel spoked flywheel, which is spun to a high RPM by a motor and supported by a bearing. The cage includes three-dimensional attachment points on its corners to facilitate flexible integration into the primary structure.</p>
           </div>
         </div>
@@ -469,9 +362,9 @@
         <!-- 3D Model Viewer for Full CubeSat Assembly -->
         <div class="model-wrapper">
           <h4 style="margin-top: 0;">Full 2U CubeSat Assembly MK7</h4>
-          <model-viewer src="CubeSat_MK7_Iteration3-compressed.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+          <model-viewer data-src="CubeSat_MK7_Iteration3-compressed.glb" poster="poster-cubesat.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (9.1 MB)</button></model-viewer>
           <div class="description">
-            <h2>About This Hardware</h2>
+            <h5 class="desc-label">About This Hardware</h5>
             <p>The fully assembled 2U CubeSat features a modular aluminum bus frame composed of end caps, walls, rails, and internal support rods. Internal components are vertically stacked rather than attached to the outer walls, optimizing space and accessibility. The vertical stack incorporates deployable Solar Panels, Reaction Wheels, a PCB Stack, a Magnetorquer Module, Monopole Antennas, and a Battery Pack. The CubeSat is designed for the SHAMROCK mission to demonstrate a Switch Beam Lens (SBL) Antenna payload for advanced small satellite communications.</p>
           </div>
         </div>
@@ -479,9 +372,9 @@
         <!-- PDF Viewer for IrishSat Tab -->
         <div class="model-wrapper">
           <h4 style="margin-top: 0;">IrishSat 2026 Final Poster</h4>
-          <iframe src="CubeSat Structures 2526 .pdf" class="pdf-viewer" title="IrishSat PDF Document"></iframe>
+          <figure class="fig"><a href="CubeSat Structures 2526 .pdf" target="_blank" rel="noopener"><img src="IrishSatPoster2526.jpg" class="doc-image" alt="IrishSat CubeSat Structures 2025&ndash;26 poster" loading="lazy"></a><figcaption>IrishSat CubeSat Structures 2025&ndash;26 poster.</figcaption></figure>
           <div class="description">
-            <h2>About This Document</h2>
+            <h5 class="desc-label">About This Document</h5>
             <p>This document details the systems engineering and architectural layout of the IrishSat modular platform. Scroll through to review subsystem tolerances, thermal dynamic calculations, and reaction wheel integration testing procedures.</p>
             <a href="CubeSat Structures 2526 .pdf" class="btn btn-ghost" download>Download Documentation (PDF)</a>
           </div>
@@ -502,9 +395,9 @@
         <!-- 3D Model Viewer for Test Stand -->
         <div class="model-wrapper">
           <h4 style="margin-top: 0;">Engine Alpha Test Stand</h4>
-          <model-viewer src="Test%20Stand.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+          <model-viewer data-src="Test%20Stand-compressed.glb" poster="poster-test-stand.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (0.8 MB)</button></model-viewer>
           <div class="description">
-            <h2>About This Hardware</h2>
+            <h5 class="desc-label">About This Hardware</h5>
             <p>This robust engine test stand is engineered to secure and evaluate rocketry propulsion systems during static fire operations. It is designed to secure the engine and limit recoil when firing solely along the track. The standoffs allow for piping to run into the injector while also providing a plate for the pressure plate that is mounted on the vertical bar on the end. This plate measures the thrust force generated by the engine.</p>
           </div>
         </div>
@@ -512,9 +405,9 @@
         <!-- 3D Model Viewer for Throat Insert -->
         <div class="model-wrapper">
           <h4 style="margin-top: 0;">Engine Genesis Graphite Throat Insert</h4>
-          <model-viewer src="ThroatInsertWork-compressed.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+          <model-viewer data-src="ThroatInsertWork-compressed.glb" poster="poster-throat-insert.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (0.1 MB)</button></model-viewer>
           <div class="description">
-            <h2>About This Hardware</h2>
+            <h5 class="desc-label">About This Hardware</h5>
             <p>This pure graphite insert is designed to withstand the extreme heat and pressure within the combustion chamber of the engine without cracking or ablating. It is split in two pieces joined with a tongue-and-groove interface to ease manufacturing. The two outer channels are designed to hold O-ring seals that will prevent gas from leaking around the phenolic liner and down the sides of the insert.</p>
           </div>
         </div>
@@ -547,9 +440,9 @@
 
           <div class="model-wrapper">
             <h4 style="margin-top: 0;">2026 Projectile Final Design</h4>
-            <model-viewer src="UCAH2026Full.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+            <model-viewer data-src="UCAH2026Full.glb" poster="poster-ucah2026.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (3.4 MB)</button></model-viewer>
             <div class="description">
-              <h2>About This Hardware</h2>
+              <h5 class="desc-label">About This Hardware</h5>
               <p>The final 2.0 m vehicle: a monolithic tungsten blunted Haack nose, an RCC-skinned ogive-cylinder body, and three angled split fins whose swept aft panels move for control while the forward strakes stay fixed. Drag to rotate.</p>
             </div>
           </div>
@@ -558,7 +451,7 @@
             <p class="section-label" style="margin-bottom: 0.25rem;">MISSION</p>
             <h4 style="margin-top: 0;">Requirements and Compliance</h4>
             <div class="nz-grid">
-              <table class="spec-table">
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Requirement</th><th>Required</th><th>Design</th><th>Status</th></tr></thead>
                 <tbody>
                   <tr><td>Length / diameter</td><td>&le; 2.0 m / &le; 0.4 m</td><td>2.0 m / 0.39 m</td><td>Met</td></tr>
@@ -570,10 +463,10 @@
                   <tr><td>Internal temperature at impact</td><td>&lt; 350 K</td><td>337&ndash;339 K</td><td>Met</td></tr>
                   <tr><td>Static stability / trim</td><td>3 axes / trimmed</td><td>Pitch verified, trimmed</td><td>Partially met</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>The mission was to launch an unpowered projectile at Mach 8 from 29 km, stay at or below 30 km, show it could pull a 15 g turn, fly as far as possible, and still hit sea level faster than Mach 3, all inside a 2 m, 120 kg envelope with a 10 kg payload kept below 350 K. The outer mold line adapts the Army's HARV reference vehicle with a blunted Haack nose and a three-fin tail, chosen over four fins to cut wave drag for range. Yaw stability is the one item left partially met: the CFD was half-body pitch sweeps, so yaw relies on slender-body theory for the symmetric three-fin layout until full-body sideslip runs are done.</p>
             </div>
           </div>
@@ -582,20 +475,20 @@
             <p class="section-label" style="margin-bottom: 0.25rem;">AERODYNAMICS</p>
             <h4 style="margin-top: 0;">Three Fin Iterations to Trim at Mach 8</h4>
             <div class="nz-plots" style="grid-template-columns: minmax(0, 760px); justify-content: center; margin-bottom: 1rem;">
-              <a href="UCAH2026Fin_a_all_moving.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_a_all_moving.png" alt="Concept A: all-moving fin with a 960 mm root chord rotating about one radial hinge near 1.58 m" loading="lazy"></a>
-              <a href="UCAH2026Fin_b_split.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_b_split.png" alt="Concept B: split fin with a fixed swept strake and a 425 mm rectangular moving panel hinged near 1.79 m" loading="lazy"></a>
-              <a href="UCAH2026Fin_c_angled_split.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_c_angled_split.png" alt="Concept C, selected: angled split fin with a swept split line and a 620 mm moving panel hinged at 1.707 m" loading="lazy"></a>
+              <figure class="fig"><a href="UCAH2026Fin_a_all_moving.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_a_all_moving.png" alt="Concept A: all-moving fin with a 960 mm root chord rotating about one radial hinge near 1.58 m" loading="lazy"></a><figcaption>Concept A: all-moving fin with a 960 mm root chord rotating about one radial hinge near 1.58 m.</figcaption></figure>
+              <figure class="fig"><a href="UCAH2026Fin_b_split.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_b_split.png" alt="Concept B: split fin with a fixed swept strake and a 425 mm rectangular moving panel hinged near 1.79 m" loading="lazy"></a><figcaption>Concept B: split fin with a fixed swept strake and a 425 mm rectangular moving panel hinged near 1.79 m.</figcaption></figure>
+              <figure class="fig"><a href="UCAH2026Fin_c_angled_split.png" target="_blank" rel="noopener"><img src="UCAH2026Fin_c_angled_split.png" alt="Concept C, selected: angled split fin with a swept split line and a 620 mm moving panel hinged at 1.707 m" loading="lazy"></a><figcaption>Concept C, selected: angled split fin with a swept split line and a 620 mm moving panel hinged at 1.707 m.</figcaption></figure>
             </div>
             <div class="nz-grid">
-              <table class="spec-table">
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Fin concept</th><th>Outcome</th></tr></thead>
                 <tbody>
                   <tr><td>All-moving fin (960 mm root chord)</td><td>Gap between fin and body at deflection caused strong shocks and body heating</td></tr>
                   <tr><td>Split fin, 425 mm rectangular moving panel</td><td>Over 60% L/D penalty at 8&deg; and still could not trim</td></tr>
                   <tr><td>Angled split fin, 620 mm swept moving panel (selected)</td><td>Trims at Mach 8, &alpha; = 6&deg; with 4&deg; deflection and a 33% L/D penalty</td></tr>
                 </tbody>
-              </table>
-              <table class="spec-table">
+              </table></div>
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Trimmed point</th><th style="text-transform: none;">&alpha;</th><th style="text-transform: none;">&delta;<sub>trim</sub></th><th>L/D</th></tr></thead>
                 <tbody>
                   <tr><td>Mach 8, 30 km</td><td>3&deg;</td><td>&minus;2.5&deg;</td><td>1.61</td></tr>
@@ -603,10 +496,10 @@
                   <tr><td>Mach 5, 30 km</td><td>6&deg;</td><td>&minus;5.1&deg;</td><td>1.81</td></tr>
                   <tr><td>Mach 3, sea level</td><td>&minus;3&deg;</td><td>2.0&deg;</td><td>&minus;1.02</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>The aerodynamic database came from steady, density-based ANSYS Fluent runs on a half-body model (k&#8211;&omega; SST, polyhedral cells adapted from about 4 to 13 million on shock density and pressure Hessian) at Mach 8 and 5 at 30 km and Mach 5 and 3 at sea level, sweeping angle of attack from &minus;15&deg; to 15&deg;. The center of pressure sits aft of the center of mass at every point, between 1.098 m and 1.298 m, so the vehicle is statically stable in pitch across the whole envelope. Untrimmed L/D peaks at about 3.6 at Mach 8 and 10&deg;.</p>
               <p>Trim took three fin concepts. To find each trim point, the fin was deflected past trim until the pitching moment about the center of mass changed sign, and the trim deflection and coefficients were interpolated back from the two solutions. The trimmed coefficients then fed the trajectory optimizer so the reported range includes trim drag.</p>
             </div>
@@ -616,11 +509,11 @@
             <p class="section-label" style="margin-bottom: 0.25rem;">TRAJECTORY</p>
             <h4 style="margin-top: 0;">Range Optimization with a 3-DOF Simulator</h4>
             <div class="nz-plots">
-              <a href="UCAH2026TrajectoryTrimmed.png" target="_blank" rel="noopener"><img src="UCAH2026TrajectoryTrimmed.png" alt="Trimmed optimum trajectory: launch at 29 km, peak 29.9 km under the 30 km ceiling, impact at Mach 3.05 after 329 km" loading="lazy"></a>
-              <a href="UCAH2026TrajectoryUntrimmed.png" target="_blank" rel="noopener"><img src="UCAH2026TrajectoryUntrimmed.png" alt="Untrimmed optimum trajectory reaching 741 km with angle of attack steps of 3.1 degrees climb, 6.1 degrees glide and minus 3 degrees dive over 410 s" loading="lazy"></a>
+              <figure class="fig"><a href="UCAH2026TrajectoryTrimmed.png" target="_blank" rel="noopener"><img src="UCAH2026TrajectoryTrimmed.png" alt="Trimmed optimum trajectory: launch at 29 km, peak 29.9 km under the 30 km ceiling, impact at Mach 3.05 after 329 km" loading="lazy"></a><figcaption>Trimmed optimum trajectory: launch at 29 km, peak 29.9 km under the 30 km ceiling, impact at Mach 3.05 after 329 km.</figcaption></figure>
+              <figure class="fig"><a href="UCAH2026TrajectoryUntrimmed.png" target="_blank" rel="noopener"><img src="UCAH2026TrajectoryUntrimmed.png" alt="Untrimmed optimum trajectory reaching 741 km with angle of attack steps of 3.1 degrees climb, 6.1 degrees glide and minus 3 degrees dive over 410 s" loading="lazy"></a><figcaption>Untrimmed optimum trajectory reaching 741 km with angle of attack steps of 3.1 degrees climb, 6.1 degrees glide and minus 3 degrees dive over 410 s.</figcaption></figure>
             </div>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>A MATLAB three-degree-of-freedom point-mass simulator flies the vehicle over a spherical Earth with inverse-square gravity and the 1976 Standard Atmosphere, interpolating the CFD lift and drag coefficients in Mach and angle of attack. The flight is split into three constant-&alpha; phases (pull-up climb, glide, terminal dive) defined by five variables. A grid search over 1,080 untrimmed and 320 trimmed candidates finds feasible starting points, and Nelder&ndash;Mead refinement maximizes range with penalties that enforce the 30 km ceiling and the Mach 3 impact. With trim drag included, the best trajectory reaches 329 km and impacts at Mach 3.05. The 15 g turn is available below about 9 km at &alpha; = 3&ndash;6&deg;, but a sustained turn cost too much energy to include in the range-optimal flight.</p>
               <p>The left plot is the trimmed optimum used for the reported range. The right plot is the untrimmed optimum, which ignores trim drag and flies 741 km over about 410 s with a 3.1&deg; climb, 6.1&deg; glide and &minus;3&deg; dive. Its longer flight soaks more heat into the vehicle, so it is the conservative case used to size the thermal protection. The gap between 741 km and 329 km is the cost of trim drag. Click either plot to enlarge it.</p>
             </div>
@@ -630,21 +523,21 @@
             <p class="section-label" style="margin-bottom: 0.25rem;">THERMAL PROTECTION</p>
             <h4 style="margin-top: 0;">Cutting the Wall from 51 mm to 21 mm</h4>
             <div class="nz-plots" style="margin-bottom: 1rem;">
-              <a href="UCAH2026BodyLayup.png" target="_blank" rel="noopener"><img src="UCAH2026BodyLayup.png" alt="Body cross-section looking aft: black RCC skin, teal silica aerogel and a thin aluminum shell around the tungsten nose" loading="lazy"></a>
-              <a href="UCAH2026FinLayup.png" target="_blank" rel="noopener"><img src="UCAH2026FinLayup.png" alt="Fin cross-section: RCC skin, a thin aerogel layer and a hexagonal aluminum core" loading="lazy"></a>
+              <figure class="fig"><a href="UCAH2026BodyLayup.png" target="_blank" rel="noopener"><img src="UCAH2026BodyLayup.png" alt="Body cross-section looking aft: black RCC skin, teal silica aerogel and a thin aluminum shell around the tungsten nose" loading="lazy"></a><figcaption>Body cross-section looking aft: black RCC skin, teal silica aerogel and a thin aluminum shell around the tungsten nose.</figcaption></figure>
+              <figure class="fig"><a href="UCAH2026FinLayup.png" target="_blank" rel="noopener"><img src="UCAH2026FinLayup.png" alt="Fin cross-section: RCC skin, a thin aerogel layer and a hexagonal aluminum core" loading="lazy"></a><figcaption>Fin cross-section: RCC skin, a thin aerogel layer and a hexagonal aluminum core.</figcaption></figure>
             </div>
             <div class="nz-grid">
-              <table class="spec-table">
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Layup (mm)</th><th>Peak RCC</th><th>Internal at impact</th></tr></thead>
                 <tbody>
                   <tr><td>3 RCC / 15 aerogel / 3 Al (21), selected</td><td>1023&ndash;1058 K</td><td>337&ndash;339 K</td></tr>
                   <tr><td>3 RCC / 10 microporous silica / 3 Al (16)</td><td>1019&ndash;1054 K</td><td>343&ndash;345 K</td></tr>
                   <tr><td>3 RCC / 5 MS / 7 aerogel / 3 Al (18)</td><td>1019&ndash;1054 K</td><td>342&ndash;345 K</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>The cross-sections above show the layups as assigned in SolidWorks: RCC outside (black), silica aerogel (teal) and the aluminum structure inside, on the body (left) and the 14 mm fin (right). The heating model started from a MATLAB transient heat-flux solver for a 2D blunted wedge that has been used in government lab work. The team rewrote it in Python for an axisymmetric body: tangent-cone and Taylor&ndash;Maccoll edge conditions, Fay&ndash;Riddell stagnation heating on the nose, and laminar plus worst-case turbulent (Eckert) heating downstream. Along the way we found and fixed two errors in the original code: the stagnation enthalpy counted the freestream kinetic energy twice, and the wall enthalpy used the solid's specific heat instead of air's.</p>
               <p>Instead of imposing a radiative-equilibrium wall temperature, the solver drives a 1D implicit conduction model of the layered wall with a surface energy balance, which captures the wall's thermal mass. Imposing the equilibrium temperature overpredicted structural temperatures by up to about 300 K. Run over the conservative 410 s untrimmed flight, moving the insulation outside the aluminum shell cut the wall from 51 mm to 21 mm while keeping the bay at 337&ndash;339 K at impact, an 11&ndash;13 K margin.</p>
             </div>
@@ -653,12 +546,12 @@
           <div class="model-wrapper nz-case">
             <p class="section-label" style="margin-bottom: 0.25rem;">STRUCTURE &amp; INTEGRATION</p>
             <h4 style="margin-top: 0;">Packaging, Mass and Fin FEA</h4>
-            <model-viewer src="UCAH2026Internals.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" style="margin-bottom: 1rem;"></model-viewer>
+            <model-viewer data-src="UCAH2026Internals.glb" poster="poster-ucah2026-internals.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" style="margin-bottom: 1rem;" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (2.3 MB)</button></model-viewer>
             <div class="nz-plots" style="grid-template-columns: minmax(0, 480px); justify-content: center; margin-bottom: 1rem;">
-              <a href="UCAH2026ActuatorSection.png" target="_blank" rel="noopener"><img src="UCAH2026ActuatorSection.png" alt="Aft cross-section looking forward: three strain-wave actuators in a 120 degree cluster inside the 158 mm bore, aligned with the three fins" loading="lazy"></a>
+              <figure class="fig"><a href="UCAH2026ActuatorSection.png" target="_blank" rel="noopener"><img src="UCAH2026ActuatorSection.png" alt="Aft cross-section looking forward: three strain-wave actuators in a 120 degree cluster inside the 158 mm bore, aligned with the three fins" loading="lazy"></a><figcaption>Aft cross-section looking forward: three strain-wave actuators in a 120 degree cluster inside the 158 mm bore, aligned with the three fins.</figcaption></figure>
             </div>
             <div class="nz-grid">
-              <table class="spec-table">
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Component</th><th>Mass (kg)</th><th>Cost ($)</th></tr></thead>
                 <tbody>
                   <tr><td>Tungsten nose cone</td><td>46.570</td><td>8,382.60</td></tr>
@@ -672,8 +565,8 @@
                   <tr><td>Payload (furnished)</td><td>10.000</td><td>&mdash;</td></tr>
                   <tr><td><strong>Modeled total</strong></td><td><strong>118.018</strong></td><td><strong>31,263.24</strong></td></tr>
                 </tbody>
-              </table>
-              <table class="spec-table">
+              </table></div>
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Fin FEA (1000 N, 50 N&middot;m hinge)</th><th>Result</th></tr></thead>
                 <tbody>
                   <tr><td>Tip deflection</td><td>4.24 mm (0.69% of chord)</td></tr>
@@ -681,10 +574,10 @@
                   <tr><td>Peak at unfilleted D-bore</td><td>143.2 MPa (fixture singularity)</td></tr>
                   <tr><td>Fin layup</td><td>2.5 RCC / 1 aerogel / 7 Al core</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>The model above shows the internals with the aft skin hidden: the tungsten nose and bulkhead rack, the forward GNC bay, thermal battery, centerline payload and aft actuator cluster. Rather than carry dead-weight ballast, the nose cone and the internal bulkhead rack are both pure tungsten. Together they hold every subsystem and put the center of mass at 1.08057 m against a 1.08 m target, with the modeled vehicle at 118.018 kg and 1.982 kg left for wiring, the umbilical, and the fin gears and bearings. Inside the 158 mm bore, shown in the aft section above, three Harmonic Drive strain-wave actuators sit in a 120&deg; axial cluster and drive the fins through 2:1 bevel gears for 56 N&middot;m per fin, covering the 17.8 N&middot;m trim peak and the 50 N&middot;m CFD hinge load. A conservative 15 g estimate reaches 86.1 N&middot;m, so the gear ratio is the next thing to refine.</p>
               <p>A SolidWorks static study of the moving fin, with bonded RCC, aerogel and aluminum bodies and the D-bore fixed, gives 4.24 mm of tip deflection and 15&ndash;30 MPa through the fin body. The 143.2 MPa peak sits on the sharp edge of the idealized rigid fixture, so it is read as a singularity rather than a real stress.</p>
             </div>
@@ -694,16 +587,16 @@
             <p class="section-label" style="margin-bottom: 0.25rem;">NEXT STEPS</p>
             <h4 style="margin-top: 0;">Validation Plan</h4>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>Without a Mach 5&ndash;8 facility available during the design, verification relied on CFD mesh refinement, the corrected thermal code and FEA. The proposed validation is a roughly 1:10 scale (0.2 m) sting-mounted model in a Mach 5&ndash;6 Ludwieg tube and a reflected shock tunnel replicating Mach 8 at 30 km, with schlieren shock angles compared against numerical schlieren from Fluent to within about 1&deg;, followed by boosted flight tests checked against the 3-DOF trajectory code. Full-body sideslip CFD, gear-ratio refinement and fin prototype testing remain before flight.</p>
             </div>
           </div>
 
           <div class="model-wrapper">
             <h4 style="margin-top: 0;">2026 Final Design Report</h4>
-            <iframe src="UCAH2026Report.pdf" class="pdf-viewer" title="UCAH 2026 Design Report PDF Document"></iframe>
+            <a class="doc-card" href="UCAH2026Report.pdf" target="_blank" rel="noopener"><img src="cover-ucah2026-report.jpg" alt="" width="96" loading="lazy"><span><strong>2026 UCAH Design Report</strong><span>34 pages · PDF · 2.8 MB</span><span class="doc-open">Open report &rarr;</span></span></a>
             <div class="description">
-              <h2>About This Document</h2>
+              <h5 class="desc-label">About This Document</h5>
               <p>This is the final design report our team submitted to UCAH for the 2026 Undergraduate Hypersonic Flight Design Competition.</p>
               <a href="UCAH2026Report.pdf" class="btn btn-ghost" download>Download Design Report (PDF)</a>
             </div>
@@ -724,13 +617,13 @@
             <h4 style="margin-top: 0;">Schlieren Wind Tunnel Validation</h4>
           
             <div class="image-grid-two">
-              <img src="LogStreamwiseSchlieren.png" alt="ANSYS Fluent Results">
-              <img src="SchlierenMarked.png" alt="Wind Tunnel Results">
+              <figure class="fig"><a href="LogStreamwiseSchlieren.png" target="_blank" rel="noopener"><img src="LogStreamwiseSchlieren.png" alt="ANSYS Fluent: logarithmic streamwise Schlieren at Mach 5.83" loading="lazy"></a><figcaption>ANSYS Fluent: logarithmic streamwise Schlieren at Mach 5.83.</figcaption></figure>
+              <figure class="fig"><a href="SchlierenMarked.png" target="_blank" rel="noopener"><img src="SchlierenMarked.png" alt="Mach 6 Ludwieg tunnel: experimental Schlieren of the 3D-printed model" loading="lazy"></a><figcaption>Mach 6 Ludwieg tunnel: experimental Schlieren of the 3D-printed model.</figcaption></figure>
             </div>
 
             <div class="description">
-              <h2>About These Images</h2>
-              <p>The image on the left is the calculated logarithmic streamwise Schlieren off the bow of the projectile at the same Mach 5.83 as the wind tunnel in ANSYS Fluent. On the right is our experimental results taken with self-aligned focusing imagery with red arrows to highlight the schlieren lines as they are difficult to see. The results show that the CFD results were correct. [The right image may be cropped improperly, if so click and drag the image slightly to see the shock gradients.]</p>
+              <h5 class="desc-label">About These Images</h5>
+              <p>The image on the left is the calculated logarithmic streamwise Schlieren off the bow of the projectile at the same Mach 5.83 as the wind tunnel in ANSYS Fluent. On the right is our experimental results taken with self-aligned focusing imagery with red arrows to highlight the schlieren lines as they are difficult to see. The results show that the CFD results were correct.</p>
             </div>
           </div>
           <!-- Side-by-Side Image Gallery -->
@@ -738,29 +631,29 @@
             <h4 style="margin-top: 0;">FLIR Wind Tunnel Validation</h4>
           
             <div class="image-grid-two">
-              <img src="wallTemperature.png" alt="ANSYS Fluent Wall Temperature Results">
-              <img src="Run1.jpg" alt="Wind Tunnel FLIR Results">
+              <figure class="fig"><a href="wallTemperature.png" target="_blank" rel="noopener"><img src="wallTemperature.png" alt="ANSYS Fluent: wall temperature at Mach 5.83" loading="lazy"></a><figcaption>ANSYS Fluent: wall temperature at Mach 5.83.</figcaption></figure>
+              <figure class="fig"><a href="Run1.jpg" target="_blank" rel="noopener"><img src="Run1.jpg" alt="Wind tunnel: FLIR X8581 surface temperature image" loading="lazy"></a><figcaption>Wind tunnel: FLIR X8581 surface temperature image.</figcaption></figure>
             </div>
 
             <div class="description">
-              <h2>About These Images</h2>
+              <h5 class="desc-label">About These Images</h5>
               <p>The image on the left is the wall temperature on the surface of the projectile at Mach 5.83 in ANSYS Fluent. On the right is one image captured by a FLIR X8581 high speed camera and then processed using a MATLAB script I developed to show temperature gradients in color. The results generally showed that the CFD was validated, although there were many discrepancies, as shown in the above images in particular. We could not determine the exact reason for these discrepancies on the upper surface of the model. </p>
             </div>
           </div>
           <div class="model-wrapper">
             <h4 style="margin-top: 0;">2025 Projectile Final Design</h4>
-            <model-viewer src="COMAssembly.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+            <model-viewer data-src="COMAssembly.glb" poster="poster-ucah2025.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (7.2 MB)</button></model-viewer>
             <div class="description">
-              <h2>About This Hardware</h2>
+              <h5 class="desc-label">About This Hardware</h5>
               <p>This is the model used to determine the center of mass of the projectile. In this rendering, it is missing winglets, the rear payload, and the rear plate for viewing purposes. Notable features include the thick insulation on the wings to protect the internal components from extreme heat, the multiple metal bulkheads to maintain structural stability, and the flight computer tucked in the front of the projectile.</p>
             </div>
           </div>
           <!-- PDF Viewer for UCAH Tab -->
           <div class="model-wrapper">
             <h4 style="margin-top: 0;">2025 Final Design Report</h4>
-            <iframe src="DesignReport.pdf" class="pdf-viewer" title="UCAH Design Report PDF Document"></iframe>
+            <a class="doc-card" href="DesignReport.pdf" target="_blank" rel="noopener"><img src="cover-ucah2025-report.jpg" alt="" width="96" loading="lazy"><span><strong>2025 UCAH Final Design Report</strong><span>31 pages · PDF · 8.2 MB</span><span class="doc-open">Open report &rarr;</span></span></a>
             <div class="description">
-              <h2>About This Document</h2>
+              <h5 class="desc-label">About This Document</h5>
               <p>This is the final design report submitted for consideration to UCAH. It ultimately was not selected to progress in the competition.</p>
               <a href="DesignReport.pdf" class="btn btn-ghost" download>Download Design Report (PDF)</a>
             </div>
@@ -803,9 +696,9 @@
           <!-- 3D Model Viewer for Full CubeSat Assembly -->
           <div class="model-wrapper">
             <h4 style="margin-top: 0;">Full Facility Assembly Summer 2026</h4>
-            <model-viewer src="FullAssemblySummerRealistic-compressed.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+            <model-viewer data-src="FullAssemblySummerRealistic-compressed.glb" poster="poster-facility.jpg" camera-controls auto-rotate shadow-intensity="1" exposure="1.2" alt="Interactive 3D CAD model"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (8.0 MB)</button></model-viewer>
             <div class="description">
-              <h2>About This Hardware</h2>
+              <h5 class="desc-label">About This Hardware</h5>
               <p>This is the full facility assembly as of the end of summer 2026. I put this together to help visualize the facility in the lab space, although the room model is not included on this page due to confidentiality constraints. Almost everything is modeled here aside from small pieces such as bolts and o-rings. The nozzle in this model is an earlier placeholder without supports; the current conical nozzle design is detailed in the case study below.</p>
             </div>
           </div>
@@ -825,7 +718,7 @@
               <li><strong>nenzf1d / Eilmer</strong>Expand the reservoir through the nozzle to check the exit flow.</li>
             </ol>
             <div class="nz-grid">
-              <table class="spec-table">
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Fill / burst</th><th>Value</th></tr></thead>
                 <tbody>
                   <tr><td>Reservoir pressure P<sub>r</sub></td><td>4.1 MPa</td></tr>
@@ -835,8 +728,8 @@
                   <tr><td>Shock tube fill P<sub>1</sub> (air)</td><td>35.2 kPa</td></tr>
                   <tr><td>Secondary diaphragm</td><td>&gt; 5 MPa</td></tr>
                 </tbody>
-              </table>
-              <table class="spec-table">
+              </table></div>
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Result</th><th>Value</th></tr></thead>
                 <tbody>
                   <tr><td>Reservoir P<sub>5</sub></td><td>22 MPa</td></tr>
@@ -845,16 +738,16 @@
                   <tr><td>Available test time</td><td>1.8 ms</td></tr>
                 <tr><td>Altitude replicated</td><td>~46 km (40 km target)</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="nz-plots">
-              <a href="L1d4XtPressure.png" target="_blank" rel="noopener"><img src="L1d4XtPressure.png" alt="L1d4 x-t diagram of log pressure showing the incident shock, the reflected shock and a near-vertical contact surface after reflection" loading="lazy"></a>
-              <a href="L1d4DriverEnd.png" target="_blank" rel="noopener"><img src="L1d4DriverEnd.png" alt="L1d4 driver-end history: pressure rising to the 24.5 MPa burst point within a plus or minus 10 percent band, with temperature, velocity and density" loading="lazy"></a>
-              <a href="L1d4NozzleSupply.png" target="_blank" rel="noopener"><img src="L1d4NozzleSupply.png" alt="L1d4 nozzle-supply history: pressure and temperature jump to the reflected-shock reservoir state at about 56 ms" loading="lazy"></a>
-              <a href="L1d4PistonTrajectory.png" target="_blank" rel="noopener"><img src="L1d4PistonTrajectory.png" alt="Piston position and velocity through the compression stroke, peaking at 159.9 m/s before a soft landing" loading="lazy"></a>
+              <figure class="fig"><a href="L1d4XtPressure.png" target="_blank" rel="noopener"><img src="L1d4XtPressure.png" alt="L1d4 x-t diagram of log pressure showing the incident shock, the reflected shock and a near-vertical contact surface after reflection" loading="lazy"></a><figcaption>L1d4 x-t diagram of log pressure showing the incident shock, the reflected shock and a near-vertical contact surface after reflection.</figcaption></figure>
+              <figure class="fig"><a href="L1d4DriverEnd.png" target="_blank" rel="noopener"><img src="L1d4DriverEnd.png" alt="L1d4 driver-end history: pressure rising to the 24.5 MPa burst point within a plus or minus 10 percent band, with temperature, velocity and density" loading="lazy"></a><figcaption>L1d4 driver-end history: pressure rising to the 24.5 MPa burst point within a plus or minus 10 percent band, with temperature, velocity and density.</figcaption></figure>
+              <figure class="fig"><a href="L1d4NozzleSupply.png" target="_blank" rel="noopener"><img src="L1d4NozzleSupply.png" alt="L1d4 nozzle-supply history: pressure and temperature jump to the reflected-shock reservoir state at about 56 ms" loading="lazy"></a><figcaption>L1d4 nozzle-supply history: pressure and temperature jump to the reflected-shock reservoir state at about 56 ms.</figcaption></figure>
+              <figure class="fig"><a href="L1d4PistonTrajectory.png" target="_blank" rel="noopener"><img src="L1d4PistonTrajectory.png" alt="Piston position and velocity through the compression stroke, peaking at 159.9 m/s before a soft landing" loading="lazy"></a><figcaption>Piston position and velocity through the compression stroke, peaking at 159.9 m/s before a soft landing.</figcaption></figure>
             </div>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>A free-piston tunnel has no single "on" setting: every shot is defined by a set of fill pressures, a driver gas mixture, and a diaphragm burst pressure, and those have to be chosen so the reservoir behind the reflected shock lands on the flight condition you want to replicate. I built the workflow the team uses to get there, moving from fast equilibrium tools to slower, higher-fidelity ones.</p>
               <p>NASA CEA sets the target: first the reservoir temperature and pressure that expand to Mach 10 at altitude, then the shock tube fill pressure and shock speed that create that reservoir. PITOT3 then sizes the driver. I swept the helium fraction until the reflected shock and the driver/driven interface were tailored (p<sub>5d</sub>/p<sub>5</sub> = 1), so the reservoir holds steady instead of being hit by extra reflected waves. Finally, L1d4 models the full facility with viscous losses and a 0.5 loss factor at the primary diaphragm. I first ran it as a fixed-volume shock tube to validate it against PITOT3 and checked mesh convergence (doubling the cells moved T<sub>5</sub> and P<sub>5</sub> by under 0.03%), then tuned the fill pressures until it held a 4700 K, 22 MPa reservoir for about 1.8 ms. The original target was 40 km; once the condition was tailored and simulated with real losses, the achievable reservoir corresponds to about 46 km. That reservoir is the input to the nozzle design.</p>
               <p>The plots above are from my L1d4 model of the full facility (reservoir, 36 kg piston, driver, shock tube, nozzle and dump tank). The piston peaks at about 160 m/s and decelerates before the end of the tube rather than slamming into it, and the driver pressure reaches the 24.5 MPa burst point inside the ±10% band I allowed for diaphragm scatter. The x-t diagram is the tailoring check: after the shock reflects off the end wall, the contact surface between driver and test gas (the thin white line) turns nearly vertical, meaning the interface stops instead of sending more waves back into the reservoir. Click any plot to enlarge it.</p>
@@ -874,12 +767,12 @@
               <div><strong>~0.2 s</strong><span>Tube at rest on 6 in stroke</span></div>
             </div>
             <div class="nz-plots st-plots-wide">
-              <a href="RecoilTravel.png" target="_blank" rel="noopener"><img src="RecoilTravel.png" alt="Tube travel over time for the unbolted and bolted absorber cases, both settling at the 6 inch stroke" loading="lazy"></a>
-              <a href="RecoilAbsorberForce.png" target="_blank" rel="noopener"><img src="RecoilAbsorberForce.png" alt="Force each absorber puts into its mount, peaking near 67 kN and holding about 38 kN after bottoming" loading="lazy"></a>
-              <a href="RecoilAcceleration.png" target="_blank" rel="noopener"><img src="RecoilAcceleration.png" alt="Tube acceleration peaking near 38 g at diaphragm burst" loading="lazy"></a>
+              <figure class="fig"><a href="RecoilTravel.png" target="_blank" rel="noopener"><img src="RecoilTravel.png" alt="Tube travel over time for the unbolted and bolted absorber cases, both settling at the 6 inch stroke" loading="lazy"></a><figcaption>Tube travel over time for the unbolted and bolted absorber cases, both settling at the 6 inch stroke.</figcaption></figure>
+              <figure class="fig"><a href="RecoilAbsorberForce.png" target="_blank" rel="noopener"><img src="RecoilAbsorberForce.png" alt="Force each absorber puts into its mount, peaking near 67 kN and holding about 38 kN after bottoming" loading="lazy"></a><figcaption>Force each absorber puts into its mount, peaking near 67 kN and holding about 38 kN after bottoming.</figcaption></figure>
+              <figure class="fig"><a href="RecoilAcceleration.png" target="_blank" rel="noopener"><img src="RecoilAcceleration.png" alt="Tube acceleration peaking near 38 g at diaphragm burst" loading="lazy"></a><figcaption>Tube acceleration peaking near 38 g at diaphragm burst.</figcaption></figure>
             </div>
             <div class="description">
-              <h2>About This Work</h2>
+              <h5 class="desc-label">About This Work</h5>
               <p>The driver tube, shock tube and nozzle move as one 3700 kg body. While the piston is accelerating, gas pressure pushes the tube backward. As the driver gas is compressed and the diaphragm bursts, the load reverses and throws the tube forward, peaking near 1.3 MN. Rather than bolting the tube rigidly to the floor and putting that load into the support structure on every shot, I sized two heavy-industrial hydraulic shock absorbers to catch it.</p>
               <p>I wrote a MATLAB time-domain model of the tube that reads the pressure and piston histories straight from my L1d4 run and integrates the tube's motion against the absorbers. Each absorber is modelled the way multi-orifice industrial units are built: a metering orifice that closes with stroke, so the force stays nearly constant, a gas-bladder return spring and a check valve so it only damps on compression. I compared two mounting options, rods that only touch the tube and rods bolted to it, and assumed the worst case that the reservoir is not vented, so about 77 kN of forward load stays on after the shot.</p>
               <p>With a 6 in stroke and a damping coefficient of 13 kN/(m/s)² per absorber, the tube peaks at about 38 g at burst. Each absorber sees about 67 kN before it reaches the end of its stroke and then holds about 38 kN. In the unbolted case the tube first drifts back about 0.7 in, then strikes the rods. Bolting the rods removes that gap and the impact, at the cost of putting them in tension (about 39 kN each) while the piston launches. Either way, the tube uses the 6 in stroke and comes to rest on the absorbers' hard stop about 0.2 s after launch, and the mounts never see more than about 67 kN each, against a peak gas load of about 1.3 MN on the tube.</p>
@@ -909,7 +802,7 @@
   </svg>
   <div class="nz-legend"><span><i class="nz-key nz-key-new"></i>Current: 6° cone, ⌀8.5 mm throat, area ratio 2390</span><span><i class="nz-key nz-key-old"></i>Earlier: Sivells MOC contour, ⌀24.7 mm throat</span></div>
             <div class="description">
-              <h2>Two Generations of Nozzle</h2>
+              <h5 class="desc-label">Two Generations of Nozzle</h5>
               <p>The nozzle expands the reflected-shock reservoir gas (about 4700 K and 23 MPa in air) to the test condition. My first design was a contoured nozzle generated with Sivells' method-of-characteristics code (CONTUR, Fortran) with a boundary-layer correction, which I post-processed in MATLAB into SolidWorks-ready wall coordinates. That contour was 3.5 m long with a ⌀24.7 mm throat and was split into two Inconel throat pieces and three flanged steel sections.</p>
               <p>For the current revision I moved to a 6° half-angle conical nozzle with a smaller ⌀8.5 mm throat. It reaches an area ratio of 2390 in 1.94 m, which gives Mach 10.0 on the axis in viscous CFD (an ideal γ = 1.4 gas would reach Mach 13.7), a little over half the length of the contour. A straight cone is also far simpler to build: rolled and welded plate instead of a machined Inconel contour. The figure above compares the two to scale.</p>
             </div>
@@ -917,10 +810,10 @@
 
           <div class="model-wrapper nz-case">
             <h4 style="margin-top: 0;">Conical Nozzle Assembly</h4>
-            <model-viewer src="ConicalNozzleAssembly.glb" alt="3D model of the conical nozzle assembly" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"></model-viewer>
+            <model-viewer data-src="ConicalNozzleAssembly.glb" poster="poster-conical-nozzle.jpg" alt="3D model of the conical nozzle assembly" camera-controls auto-rotate shadow-intensity="1" exposure="1.2"><button type="button" class="mv-load" onclick="loadModel(this)">Load interactive 3D model (1.1 MB)</button></model-viewer>
             <a href="ConicalNozzleSection.png" target="_blank" rel="noopener"><img src="ConicalNozzleSection.png" class="nz-section" alt="Section view of the conical nozzle assembly from the converging insert and throat to the sliding exit piece" loading="lazy"></a>
             <div class="description">
-              <h2>About This Hardware</h2>
+              <h5 class="desc-label">About This Hardware</h5>
               <p>This is the current nozzle assembly in SolidWorks, with a section view below the 3D model. Reading left to right: the converging section and its insert take the reservoir gas down to the ⌀8.5 mm throat, the 4140 throat piece carries the start of the divergence, the welded 6061 cone runs to joint B, and the heavy machined exit piece has the cylindrical outer surface that slides into the test-section seal.</p>
             </div>
           </div>
@@ -928,15 +821,15 @@
           <div class="model-wrapper nz-case">
             <h4 style="margin-top: 0;">Structural Design of the Three-Piece Nozzle</h4>
             <div class="nz-grid">
-              <table class="spec-table">
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Piece</th><th>Material</th><th>Length</th><th>Bore</th></tr></thead>
                 <tbody>
                   <tr><td>1 · Throat piece</td><td>4140 Q&amp;T</td><td>250 mm</td><td>⌀8.5 → ⌀61.1</td></tr>
                   <tr><td>2 · Cone</td><td>6061-T6, rolled &amp; welded</td><td>1036 mm</td><td>⌀61.1 → ⌀278.9</td></tr>
                   <tr><td>3 · Sliding exit</td><td>6061-T6, machined from bar</td><td>650 mm</td><td>⌀278.9 → ⌀415.6</td></tr>
                 </tbody>
-              </table>
-              <table class="spec-table">
+              </table></div>
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Check (1.0 MPa, FoS 4 on yield)</th><th>Result</th></tr></thead>
                 <tbody>
                   <tr><td>Cone hoop stress, UG-32(g)</td><td>17.5 MPa · FoS 5.9 on welded yield</td></tr>
@@ -945,10 +838,10 @@
                   <tr><td>Joint B stud stress at max preload</td><td>175 MPa · FoS 4.15</td></tr>
                   <tr><td>Exit hoop stress, UG-27</td><td>17.0 MPa · FoS 14</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="description">
-              <h2>About This Design</h2>
+              <h5 class="desc-label">About This Design</h5>
               <p>The divergent section is made in three pieces joined by spigot-and-counterbore joints. Each spigot face seats metal-to-metal on its counterbore floor, so the bores close flush with no cavity in the flow path, and an H7/g6 register holds concentricity to within 0.05 mm. The faces are sized to clamp Alloy 718 metal C-ring seals. The last piece has a ⌀440 mm hard-anodized cylindrical OD that gives 650 mm of sliding-seal surface into the test section.</p>
               <p>I sized every part for 1.0 MPa internal pressure and full vacuum with a factor of safety of 4 on minimum yield, following ASME Section VIII Division 1 methods: UG-27 and UG-32 for the shells, UG-28/UG-33 for vacuum collapse, and Appendix 2 for flange stresses, rotation, and bolt loads. Welded regions use the as-welded 6061 strength, and the bolt preload covers ±25% torque scatter while keeping a residual contact force on the sealing land.</p>
             </div>
@@ -963,13 +856,13 @@
               <div><strong>0.979</strong><span>Quasi-1D / CFD calibration</span></div>
             </div>
             <div class="nz-plots">
-              <a href="NozzleMachVsAreaRatio.png" target="_blank" rel="noopener"><img src="NozzleMachVsAreaRatio.png" alt="Mach number vs area ratio: nenzf1d compared with Eilmer CFD axis, using geometric and effective area ratio" loading="lazy"></a>
-              <a href="NozzleAxisNenzf1dVsCFD.png" target="_blank" rel="noopener"><img src="NozzleAxisNenzf1dVsCFD.png" alt="Temperature, pressure and species mass fractions along the axis: nenzf1d compared with CFD" loading="lazy"></a>
-              <a href="NozzleBoundaryLayer.png" target="_blank" rel="noopener"><img src="NozzleBoundaryLayer.png" alt="Boundary layer thickness and displacement thickness along the nozzle against wall radius" loading="lazy"></a>
-              <a href="NozzleExitProfiles.png" target="_blank" rel="noopener"><img src="NozzleExitProfiles.png" alt="Exit plane radial profiles of Mach, pressure, temperature, velocity, pitot pressure and species" loading="lazy"></a>
+              <figure class="fig"><a href="NozzleMachVsAreaRatio.png" target="_blank" rel="noopener"><img src="NozzleMachVsAreaRatio.png" alt="Mach number vs area ratio: nenzf1d compared with Eilmer CFD axis, using geometric and effective area ratio" loading="lazy"></a><figcaption>Mach number vs area ratio: nenzf1d compared with Eilmer CFD axis, using geometric and effective area ratio.</figcaption></figure>
+              <figure class="fig"><a href="NozzleAxisNenzf1dVsCFD.png" target="_blank" rel="noopener"><img src="NozzleAxisNenzf1dVsCFD.png" alt="Temperature, pressure and species mass fractions along the axis: nenzf1d compared with CFD" loading="lazy"></a><figcaption>Temperature, pressure and species mass fractions along the axis: nenzf1d compared with CFD.</figcaption></figure>
+              <figure class="fig"><a href="NozzleBoundaryLayer.png" target="_blank" rel="noopener"><img src="NozzleBoundaryLayer.png" alt="Boundary layer thickness and displacement thickness along the nozzle against wall radius" loading="lazy"></a><figcaption>Boundary layer thickness and displacement thickness along the nozzle against wall radius.</figcaption></figure>
+              <figure class="fig"><a href="NozzleExitProfiles.png" target="_blank" rel="noopener"><img src="NozzleExitProfiles.png" alt="Exit plane radial profiles of Mach, pressure, temperature, velocity, pitot pressure and species" loading="lazy"></a><figcaption>Exit plane radial profiles of Mach, pressure, temperature, velocity, pitot pressure and species.</figcaption></figure>
             </div>
             <div class="description">
-              <h2>About These Results</h2>
+              <h5 class="desc-label">About These Results</h5>
               <p>I checked the conical contour two ways. First, a quasi-1D finite-rate chemistry model (nenzf1d) expands the 4700 K reservoir gas through the nozzle with no boundary layer: it predicts Mach 10.3 at the 2390 area ratio, with the chemistry freezing early so the exit carries about 7% NO by mass. Second, a viscous axisymmetric simulation in Eilmer resolves the wall boundary layer. Along the axis the two agree closely in temperature, pressure, and species, and the CFD exit Mach is 10.01.</p>
               <p>The difference comes from the boundary layer. It grows to 30.5 mm (15% of the exit radius) with a 13.7 mm displacement thickness, which cuts the effective area ratio from 2390 to 2083. Plotted against that effective area ratio, the CFD axis Mach falls right on the nenzf1d curve, so a 0.979 calibration factor lets the much faster quasi-1D model stand in for CFD when I iterate on operating conditions. At the exit the uniform core is 306 mm across within ±1% Mach, and 354 mm within ±5% pitot pressure, which sets the usable test-model size. Click any plot to enlarge it.</p>
             </div>
@@ -992,7 +885,7 @@
   </svg>
             <div class="nz-legend"><span><i class="nz-key nz-key-bar"></i>Steady flow (lighter: 1.5 to 1.8 ms supply window range)</span><span><i class="nz-key nz-key-start"></i>Nozzle starting transient</span></div>
             <div class="description">
-              <h2>About This Analysis</h2>
+              <h5 class="desc-label">About This Analysis</h5>
               <p>A long, high-area-ratio nozzle has to finish starting before the reservoir runs out, so I estimated how much test time survives the start. Following Smith (1966), the start is controlled by an unsteady expansion wave whose tail travels at u − a; I integrated t = ∫dx / [a(M − 1)] numerically along the actual 1936 mm cone. The start clears the exit about 0.77 ms after shock reflection.</p>
               <p>The key result is that the end of the supply window also takes time to reach the exit, travelling at u + a (about 0.59 ms). Because those two speeds are close at hypersonic Mach numbers, the start costs only about 0.18 ms of test time instead of the full 0.77 ms. From a 1.5 to 1.8 ms supply window, the inviscid estimate is 1.3 to 1.65 ms of usable flow at the exit; with a viscous allowance I use 1.0 to 1.5 ms as the planning budget. The Eilmer boundary layer (30.5 mm thick at the exit, 13.7 mm displacement thickness) barely changes this inviscid result: integrating along the effective core area instead of the wall moves the start by less than 0.01 ms. Its real cost is the time the boundary layer takes to settle along 1.94 m of wall, which is why the planning budget keeps a viscous allowance. The next step is an unsteady Eilmer simulation of the start itself, checked against an exit pitot probe on the first shots.</p>
             </div>
@@ -1003,9 +896,9 @@
           <p class="subtab-intro">Making sure every pressure-holding part survives repeated shock loading.</p>
           <div class="model-wrapper">
             <h4 style="margin-top: 0;">Structural Survivability: Driver Tube &amp; Shock Tube Flange FEA</h4>
-            <iframe src="DriverFEA.png" class="pdf-viewer" title="Driver tube FEA result"></iframe>
+            <figure class="fig"><figure class="fig"><a href="DriverFEA.png" target="_blank" rel="noopener"><img src="DriverFEA.png" alt="Driver tube quarter-symmetry FEA at 50 MPa bore pressure and 700 kN end load, factor of safety 4.6" loading="lazy"></a><figcaption>Driver tube quarter-symmetry FEA at 50 MPa bore pressure and 700 kN end load, factor of safety 4.6.</figcaption></figure><figcaption><b>Driver tube FEA.</b> Quarter-symmetry model at 50 MPa bore pressure and a 700 kN end load: factor of safety 4.6 against a target of 4.</figcaption></figure>
             <div class="description">
-              <h2>About This Analysis</h2>
+              <h5 class="desc-label">About This Analysis</h5>
               <p>Every part that holds pressure in the tunnel has to survive repeated shock loading. The facility is designed for a max pressure of 25 MPa, and since the loading is dynamic I applied a dynamic load factor of 2, so each part is checked at 50 MPa against a target factor of safety of 4 on yield. For each part I predicted the stresses by hand first, built the simplest SolidWorks Simulation model that could be checked against that prediction, and only then trusted the model where hand calculations can't reach.</p>
               <ul>
                 <li><strong>Driver tube (shown above):</strong> quarter-symmetry model with 50 MPa on the bore and a 700 kN end load. The reaction force and bore stresses matched my hand calculations, and adding the threads back in changed the result negligibly. The FEA gives a factor of safety of 4.6, above the target of 4.</li>
@@ -1030,7 +923,7 @@
               <div><strong>51.9</strong><span>Lowest buckling load factor (min 3)</span></div>
             </div>
             <div class="nz-grid">
-              <table class="spec-table">
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Study 1: static, 24.2 psi</th><th>von Mises</th><th>FoS</th><th>Result</th></tr></thead>
                 <tbody>
                   <tr><td>Upper shell (&#8540; in)</td><td>~1&ndash;2 ksi</td><td>&ge; 5</td><td>Pass</td></tr>
@@ -1039,8 +932,8 @@
                   <tr><td>Top head / N2 ring</td><td>~5&ndash;8 ksi</td><td>~3&ndash;4</td><td>Pass</td></tr>
                   <tr><td>Anchor bolt hole edge</td><td>41.9 ksi</td><td>0.76</td><td>Fixture artifact</td></tr>
                 </tbody>
-              </table>
-              <table class="spec-table">
+              </table></div>
+              <div class="table-scroll"><table class="spec-table">
                 <thead><tr><th>Study 2: vacuum buckling</th><th>Load factor</th><th>Collapse at</th></tr></thead>
                 <tbody>
                   <tr><td>Mode 1</td><td>51.9</td><td>~760 psi</td></tr>
@@ -1049,18 +942,18 @@
                   <tr><td>Mode 4 (mode 3 rotated)</td><td>68.7</td><td>~1,010 psi</td></tr>
                   <tr><td>Required minimum</td><td>3.0</td><td>44 psi</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="nz-plots" style="margin-top: 1rem;">
-              <a href="DumpTankVonMises.png" target="_blank" rel="noopener"><img src="DumpTankVonMises.png" alt="von Mises stress at 24.2 psi on a 0 to 15 ksi scale; the shell stays in the low range and the 41.9 ksi max annotation sits on an anchor bolt hole" loading="lazy"></a>
-              <a href="DumpTankVonMisesSection.png" target="_blank" rel="noopener"><img src="DumpTankVonMisesSection.png" alt="Transparent view of von Mises stress showing the bottom plate and the N2 neck ring carrying the highest real stresses" loading="lazy"></a>
-              <a href="DumpTankFOS.png" target="_blank" rel="noopener"><img src="DumpTankFOS.png" alt="Factor of safety against yield, side view, with nearly the whole tank above 5" loading="lazy"></a>
-              <a href="DumpTankFOSUnderside.png" target="_blank" rel="noopener"><img src="DumpTankFOSUnderside.png" alt="Factor of safety on the underside of the bottom plate, lowest only at the rigidly fixed anchor holes" loading="lazy"></a>
-              <a href="DumpTankBucklingMode1.png" target="_blank" rel="noopener"><img src="DumpTankBucklingMode1.png" alt="Buckling mode 1, load factor 51.9: lengthwise lobes in the thin upper shell peaking just above the shell course seam" loading="lazy"></a>
-              <a href="DumpTankBucklingMode3.png" target="_blank" rel="noopener"><img src="DumpTankBucklingMode3.png" alt="Buckling mode 3, load factor 67.2: more, smaller lobes confined to the upper three-eighths inch course" loading="lazy"></a>
+              <figure class="fig"><a href="DumpTankVonMises.png" target="_blank" rel="noopener"><img src="DumpTankVonMises.png" alt="von Mises stress at 24.2 psi on a 0 to 15 ksi scale; the shell stays in the low range and the 41.9 ksi max annotation sits on an anchor bolt hole" loading="lazy"></a><figcaption>von Mises stress at 24.2 psi on a 0 to 15 ksi scale; the shell stays in the low range and the 41.9 ksi max annotation sits on an anchor bolt hole.</figcaption></figure>
+              <figure class="fig"><a href="DumpTankVonMisesSection.png" target="_blank" rel="noopener"><img src="DumpTankVonMisesSection.png" alt="Transparent view of von Mises stress showing the bottom plate and the N2 neck ring carrying the highest real stresses" loading="lazy"></a><figcaption>Transparent view of von Mises stress showing the bottom plate and the N2 neck ring carrying the highest real stresses.</figcaption></figure>
+              <figure class="fig"><a href="DumpTankFOS.png" target="_blank" rel="noopener"><img src="DumpTankFOS.png" alt="Factor of safety against yield, side view, with nearly the whole tank above 5" loading="lazy"></a><figcaption>Factor of safety against yield, side view, with nearly the whole tank above 5.</figcaption></figure>
+              <figure class="fig"><a href="DumpTankFOSUnderside.png" target="_blank" rel="noopener"><img src="DumpTankFOSUnderside.png" alt="Factor of safety on the underside of the bottom plate, lowest only at the rigidly fixed anchor holes" loading="lazy"></a><figcaption>Factor of safety on the underside of the bottom plate, lowest only at the rigidly fixed anchor holes.</figcaption></figure>
+              <figure class="fig"><a href="DumpTankBucklingMode1.png" target="_blank" rel="noopener"><img src="DumpTankBucklingMode1.png" alt="Buckling mode 1, load factor 51.9: lengthwise lobes in the thin upper shell peaking just above the shell course seam" loading="lazy"></a><figcaption>Buckling mode 1, load factor 51.9: lengthwise lobes in the thin upper shell peaking just above the shell course seam.</figcaption></figure>
+              <figure class="fig"><a href="DumpTankBucklingMode3.png" target="_blank" rel="noopener"><img src="DumpTankBucklingMode3.png" alt="Buckling mode 3, load factor 67.2: more, smaller lobes confined to the upper three-eighths inch course" loading="lazy"></a><figcaption>Buckling mode 3, load factor 67.2: more, smaller lobes confined to the upper three-eighths inch course.</figcaption></figure>
             </div>
             <div class="description">
-              <h2>About This Analysis</h2>
+              <h5 class="desc-label">About This Analysis</h5>
               <p>The dump tank catches the test gas after every shot. The new design is a 48 in ID carbon-steel cylinder with flat plate heads, 12 ft tall and 4.00 m&sup3;, rated for 15 psig internal and full vacuum. It has a &#8541; in lower shell course that carries the NPS 36 test-section opening (N1), a &#8540; in upper course, a 1 in bottom plate that doubles as the anchor plate, and a 1&#8539; in top plate, all in SA-516-70 plate. I set up two SolidWorks Simulation studies to cover the tank body's worst cases.</p>
               <ul>
                 <li><strong>Load cases:</strong> a linear static study at 24.2 psi (the 19.5 psig hydrotest plus the water head at the floor) is the highest stress the tank will ever see, 60% above operation, and because it is linear it also covers vacuum stresses with the sign flipped. A linear buckling study at 14.7 psi external checks the one failure the static study can't: the shell collapsing inward under full vacuum.</li>
@@ -1077,9 +970,9 @@
         <div id="st-report" class="subtab-panel" role="tabpanel">
           <div class="model-wrapper">
             <h4 style="margin-top: 0;">Spring 2026 Design Report</h4>
-            <iframe src="FPRSTSpringReport.pdf" class="pdf-viewer" title="Shock Tunnel Spring Report PDF Document"></iframe>
+            <a class="doc-card" href="FPRSTSpringReport.pdf" target="_blank" rel="noopener"><img src="cover-fprst-report.jpg" alt="" width="96" loading="lazy"><span><strong>Mach 10 Free Piston Reflected Shock Tunnel Design, Spring 2026</strong><span>60 pages · PDF · 23.7 MB</span><span class="doc-open">Open report &rarr;</span></span></a>
             <div class="description">
-              <h2>About This Document</h2>
+              <h5 class="desc-label">About This Document</h5>
               <p>This document details the entire design process and considerations involved in the conceptual phase of the project as of Spring 2026. Since then, much has been changed and improved upon these designs over the summer. </p>
               <a href="FPRSTSpringReport.pdf" class="btn btn-ghost" download>Download Design Report (PDF)</a>
             </div>
@@ -1091,11 +984,29 @@
     </div>
   </section>
 
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <h2 class="section-heading">About</h2>
+      <div class="about-grid">
+        <img src="portrait.jpg" alt="Sebastian Viegas" class="about-portrait" width="200" height="250" loading="lazy">
+        <div class="about-text">
+          <p>I'm a Bachelor of Science candidate in Aerospace Engineering at the University of Notre Dame (Class of 2028), minoring in Engineering Corporate Practice. My work spans four labs and teams: satellite mechanisms, hypersonic aerodynamics, shock-tunnel facility design, and liquid propulsion. The common thread is taking a system from CAD and hand analysis through simulation to a physical, tested part.</p>
+          <div class="facts">
+            <div><strong>Expected graduation</strong>May 2028</div>
+            <div><strong>GPA</strong>3.64 / 4.00</div>
+            <div><strong>Minor</strong>Engineering Corporate Practice</div>
+            <div><strong>Languages</strong>Fluent Portuguese, intermediate French</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ EXPERIENCE TIMELINE ============ -->
   <section class="section" id="experience">
     <div class="section-inner">
-      <p class="section-label">03 — TIMELINE</p>
-      <h2 class="section-heading">Experience at a glance.</h2>
+      <h2 class="section-heading">Experience</h2>
       <ul class="timeline">
         <li>
           <span class="tl-date">Sep 2025 — Dec 2026</span>
@@ -1128,8 +1039,7 @@
   <!-- ============ SKILLS ============ -->
   <section class="section" id="skills">
     <div class="section-inner">
-      <p class="section-label">04 — SKILLS</p>
-      <h2 class="section-heading">Tools &amp; Domains.</h2>
+      <h2 class="section-heading">Skills</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
         <div>
           <h4>Software</h4>
@@ -1156,10 +1066,9 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="section contact" id="contact" style="border-bottom: none;">
+  <section class="section contact" id="contact">
     <div class="section-inner">
-      <p class="section-label">05 — CONTACT</p>
-      <h2 class="section-heading">Contact Information</h2>
+      <h2 class="section-heading">Contact</h2>
       <p class="section-sub">Seeking new internship and research experiences.</p>
       <div class="contact-links">
         <a href="mailto:sviegas@nd.edu">sviegas@nd.edu</a>
@@ -1178,22 +1087,18 @@
 </footer>
 
 <script>
+  function activateTab(projectName) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id === projectName));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === projectName));
+  }
   function openTab(evt, projectName) {
-    // Hide all tab content
-    let tabcontent = document.getElementsByClassName("tab-content");
-    for (let i = 0; i < tabcontent.length; i++) {
-      tabcontent[i].classList.remove("active");
-    }
-
-    // Remove "active" class from all buttons
-    let tablinks = document.getElementsByClassName("tab-btn");
-    for (let i = 0; i < tablinks.length; i++) {
-      tablinks[i].classList.remove("active");
-    }
-
-    // Show the current tab, and add an "active" class to the button that opened the tab
-    document.getElementById(projectName).classList.add("active");
-    evt.currentTarget.classList.add("active");
+    activateTab(projectName);
+    history.replaceState(null, '', '#' + projectName);
+  }
+  function showProject(projectName) {
+    activateTab(projectName);
+    history.replaceState(null, '', '#' + projectName);
+    document.getElementById('case-studies').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function openSubTab(evt, panelId) {
     const group = evt.currentTarget.closest('.tab-content');
@@ -1202,7 +1107,28 @@
     document.getElementById(panelId).classList.add('active');
     evt.currentTarget.classList.add('active');
   }
+  function loadModel(btn) {
+    const mv = btn.closest('model-viewer');
+    btn.disabled = true;
+    btn.textContent = 'Loading 3D model…';
+    mv.addEventListener('load', () => btn.remove(), { once: true });
+    mv.addEventListener('error', () => { btn.disabled = false; btn.textContent = 'Could not load model. Try again'; }, { once: true });
+    mv.src = mv.dataset.src;
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const m = (b.getAttribute('onclick') || '').match(/'([^']+)'/);
+    if (m) b.dataset.tab = m[1];
+  });
+  function syncHash() {
+    const id = location.hash.slice(1);
+    const el = id && document.getElementById(id);
+    if (el && el.classList.contains('tab-content')) {
+      activateTab(id);
+      requestAnimationFrame(() => document.getElementById('case-studies').scrollIntoView());
+    }
+  }
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
 </script>
-<script src="js/script.js"></script>
 </body>
 </html>
