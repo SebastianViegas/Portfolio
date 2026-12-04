@@ -74,10 +74,6 @@
   .hero-figure .frame { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
   .hero-figure img { display: block; width: 100%; height: auto; }
 
-  .stat-band { background: var(--surface); border-bottom: 1px solid var(--line); padding: 28px 24px; }
-  .stat-band .section-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
-  .stat-band strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
-  .stat-band span { font-size: 0.9rem; color: var(--muted); }
 
   /* Project cards */
   .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-bottom: 64px; }
@@ -230,8 +226,7 @@
     .site-nav { gap: 12px; }
     .site-nav .nav-cta { padding: 6px 10px; }
     .section { padding: 48px 16px; }
-    .stat-band { padding: 24px 16px; }
-    .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
+      .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
     .section-heading { font-size: 1.6rem; }
   }
 </style>
@@ -271,15 +266,6 @@
         <div class="frame"><img src="ConicalNozzleSection.png" alt="Section view of the Mach 10 conical nozzle assembly, from the converging insert and throat to the sliding exit piece" width="1962" height="694"></div>
         <figcaption>Mach 10 conical nozzle assembly, section view. 6&deg; half-angle, &#8960;8.5 mm throat, area ratio 2390.</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="stat-band" aria-label="Key results">
-    <div class="section-inner">
-      <div><strong>Mach 10</strong><span>Shock tunnel nozzle exit, ~46 km flight condition</span></div>
-      <div><strong>1.8 ms</strong><span>Predicted shock tunnel test time</span></div>
-      <div><strong>329 km</strong><span>UCAH 2026 trimmed glide range</span></div>
-      <div><strong>FoS 4.6</strong><span>Driver tube FEA at 50 MPa</span></div>
     </div>
   </section>
 
@@ -1040,25 +1026,47 @@
   <section class="section" id="skills">
     <div class="section-inner">
       <h2 class="section-heading">Skills</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
         <div>
-          <h4>Software</h4>
+          <h4>Simulation &amp; Analysis Software</h4>
           <ul class="chips">
-            <li>ANSYS Fluent</li><li>MATLAB</li><li>SolidWorks</li><li>Fusion 360</li>
-            <li>NASA CEA</li><li>Queensland L1d4</li><li>Python</li><li>Java</li>
+            <li>ANSYS Fluent (CFD)</li><li>SolidWorks Simulation (FEA)</li><li>Fusion 360 FEA</li><li>Eilmer</li><li>Queensland L1d4</li><li>PITOT3</li><li>NASA CEA</li><li>nenzf1d</li>
           </ul>
         </div>
         <div>
-          <h4>Fabrication &amp; Machining</h4>
+          <h4>Programming</h4>
           <ul class="chips">
-            <li>3D Printing</li><li>Waterjet Cutting</li><li>Laser Cutting</li><li>Machine Shop Tools</li>
+            <li>MATLAB</li><li>Python</li><li>Java</li>
           </ul>
         </div>
         <div>
-          <h4>Aerospace Domains of Experience</h4>
+          <h4>CAD &amp; Design</h4>
           <ul class="chips">
-            <li>Hypersonic Aerodynamics</li><li>CFD &amp; FEA Simulation</li><li>Orbital Mechanisms</li>
-            <li>Gas Dynamics</li><li>Satellite Integration</li><li>Liquid Propulsion</li>
+            <li>SolidWorks</li><li>Fusion 360</li><li>Large Assembly Modeling</li><li>DFMA</li><li>ASME Section VIII Pressure Design</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Analysis Methods</h4>
+          <ul class="chips">
+            <li>CFD Mesh Convergence</li><li>Static, Contact &amp; Buckling FEA</li><li>Hand Calculation Validation</li><li>Method of Characteristics Nozzle Design</li><li>Shock Tunnel Tailoring</li><li>Aerothermal Heating</li><li>Transient Dynamics Modeling</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Testing &amp; Fabrication</h4>
+          <ul class="chips">
+            <li>Schlieren Imaging</li><li>FLIR Thermography</li><li>Ludwieg Tunnel Testing</li><li>3D Printing</li><li>Waterjet Cutting</li><li>Laser Cutting</li><li>Machine Shop Tools</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Aerospace Domains</h4>
+          <ul class="chips">
+            <li>Hypersonic Aerodynamics</li><li>Shock Tunnel Facility Design</li><li>Gas Dynamics</li><li>Thermal Protection Systems</li><li>Pressure Vessels</li><li>Satellite Mechanisms &amp; ADCS</li><li>Liquid &amp; Hybrid Propulsion</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Leadership &amp; Communication</h4>
+          <ul class="chips">
+            <li>Team Leadership</li><li>Technical Report Writing</li><li>Supplier Sourcing &amp; Quotes</li>
           </ul>
         </div>
       </div>
